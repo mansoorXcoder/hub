@@ -1,0 +1,30 @@
+{
+  "name": "Pathan Mansoor Ali Khan",
+  "handle": "@mansoorXcoder",
+  "initials": "MK",
+  "portrait": "assets/profile/mansoor.jpg",
+  "location": "India",
+  "role": "AI & Data Science · Web Development",
+  "bio": "I build for the web and explore machine learning, NLP, and clean software architecture.",
+  "education": {
+    "title": "B.Tech in AI & Data Science",
+    "institution": "Usha Rama College of Engineering and Technology",
+    "period": "2022–2026"
+  },
+  "achievements": [
+    {
+      "title": "Built and published Prompt Engineering Lab",
+      "url": "https://lab-8xa.pages.dev/"
+    }
+  ],
+  "contact": [
+    {
+      "title": "LinkedIn",
+      "url": "https://linkedin.com/in/pathan-mansur-953498372/"
+    },
+    {
+      "title": "GitHub",
+      "url": "https://github.com/mansoorXcoder"
+    }
+  ]
+}

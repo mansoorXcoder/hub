@@ -1,0 +1,23 @@
+@media(max-width:67rem){
+  .mobile-menu{display:inline-flex}
+  .nav-links{display:none;position:absolute;inset:calc(100% - .25rem) 0 auto;z-index:2;background:var(--panel);border:1px solid var(--line);border-radius:.75rem;padding:.5rem;box-shadow:0 8px 24px #0003}
+  .nav-links.expanded{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:48rem){
+  .shell{width:min(100% - 1.5rem,74rem)}
+  main{padding-top:1.2rem}
+  .home-grid,.collection,.shortcut-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero{grid-template-columns:1fr 7.2rem;gap:.75rem;min-height:0}
+  .hero h1{font-size:clamp(2.25rem,8vw,3.5rem)}
+  .portrait{border-radius:.9rem}
+}
+@media(max-width:32rem){
+  .hero{grid-template-columns:1fr;gap:1rem}
+  .hero-aside{grid-row:1;display:flex;gap:1rem}
+  .portrait{width:4.7rem;font-size:1.7rem}
+  .home-grid,.collection{grid-template-columns:1fr}
+  .shortcut{gap:.4rem;font-size:.86rem}
+  .shortcut .symbol{width:2.05rem;height:2.05rem}
+  .collection[data-view=list] .card{display:flex;align-items:stretch}
+  .collection[data-view=list] .card-top{justify-content:flex-start}
+}

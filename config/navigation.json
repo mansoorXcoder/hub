@@ -1,0 +1,37 @@
+[
+  {
+    "id": "home",
+    "label": "Home",
+    "path": ""
+  },
+  {
+    "id": "social",
+    "label": "Social & Gaming",
+    "path": "pages/social/"
+  },
+  {
+    "id": "tech",
+    "label": "Tech Hub",
+    "path": "pages/tech/"
+  },
+  {
+    "id": "projects",
+    "label": "Projects",
+    "path": "pages/projects/"
+  },
+  {
+    "id": "portfolio",
+    "label": "Portfolio",
+    "path": "pages/portfolio/"
+  },
+  {
+    "id": "resumes",
+    "label": "Resumes",
+    "path": "pages/resumes/"
+  },
+  {
+    "id": "resources",
+    "label": "Resources",
+    "path": "pages/resources/"
+  }
+]

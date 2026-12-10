@@ -1,0 +1,48 @@
+{
+  "skills": [
+    {
+      "title": "Web development",
+      "icon": "code",
+      "tags": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "React",
+        "Tailwind CSS"
+      ]
+    },
+    {
+      "title": "Programming",
+      "icon": "tools",
+      "tags": [
+        "Python",
+        "JavaScript",
+        "Java",
+        "C"
+      ]
+    },
+    {
+      "title": "AI & Data Science",
+      "icon": "spark",
+      "tags": [
+        "Machine learning",
+        "NLP",
+        "Prompt engineering"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "title": "Independent Projects",
+      "description": "Built and published Prompt Engineering Lab and worked on the Folio Reader Android app.",
+      "icon": "projects",
+      "links": [
+        {
+          "title": "Browse projects",
+          "url": "pages/projects/"
+        }
+      ]
+    }
+  ],
+  "certifications": []
+}

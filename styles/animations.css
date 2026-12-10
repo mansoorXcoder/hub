@@ -1,0 +1,4 @@
+@media(prefers-reduced-motion:no-preference){
+  :root[data-motion=on] .rise{animation:rise-in .4s ease-out both}
+  :root[data-motion=on] :is(.button,.icon-button,.shortcut,.nav-links a){transition:color .18s,border-color .18s,background-color .18s}
+}

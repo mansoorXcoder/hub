@@ -1,0 +1,33 @@
+{
+  "title": "Personal Hub",
+  "brand": "Mansoor",
+  "owner": "Pathan Mansoor Ali Khan",
+  "github": "https://github.com/mansoorXcoder",
+  "linkedin": "https://linkedin.com/in/pathan-mansur-953498372/",
+  "pages": {
+    "social": [
+      "Find me online",
+      "Public accounts across professional, social, and gaming platforms."
+    ],
+    "tech": [
+      "Tech Hub",
+      "Coding profiles, technologies I work with, and developer tools."
+    ],
+    "projects": [
+      "Projects",
+      "Apps, experiments, and tools I’ve built."
+    ],
+    "portfolio": [
+      "Portfolio",
+      "My technical skills, education, and independent work."
+    ],
+    "resumes": [
+      "Resumes",
+      "Role-focused versions of my resume, ready to preview or download."
+    ],
+    "resources": [
+      "Resources",
+      "Bookmarks for development, AI, and technical learning."
+    ]
+  }
+}

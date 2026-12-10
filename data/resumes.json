@@ -1,0 +1,16 @@
+[
+  {
+    "title": "Web Development",
+    "category": "Resume",
+    "description": "Frontend development, web technologies, and independent projects.",
+    "file": "assets/resumes/web-development.txt",
+    "icon": "resume"
+  },
+  {
+    "title": "AI & Data Science",
+    "category": "Resume",
+    "description": "AI & Data Science education, programming, and Prompt Engineering Lab.",
+    "file": "assets/resumes/ai-data-science.txt",
+    "icon": "resume"
+  }
+]

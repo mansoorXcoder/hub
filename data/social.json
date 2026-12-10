@@ -1,0 +1,30 @@
+[
+  {
+    "title": "LinkedIn",
+    "category": "Professional",
+    "description": "Pathan Mansoor Ali Khan",
+    "icon": "linkedin",
+    "url": "https://linkedin.com/in/pathan-mansur-953498372/"
+  },
+  {
+    "title": "Instagram",
+    "category": "Social",
+    "description": "@mr_mansur_ak_143_._",
+    "icon": "instagram",
+    "url": "https://instagram.com/mr_mansur_ak_143_._"
+  },
+  {
+    "title": "Snapchat",
+    "category": "Social",
+    "description": "mansur_pak14344",
+    "icon": "social",
+    "url": "https://www.snapchat.com/add/mansur_pak14344"
+  },
+  {
+    "title": "Free Fire MAX",
+    "category": "Gaming",
+    "description": "Player UID · 2249085919",
+    "icon": "game",
+    "copy": "2249085919"
+  }
+]

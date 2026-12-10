@@ -1,0 +1,58 @@
+[
+  {
+    "title": "GitHub",
+    "category": "Coding profiles",
+    "description": "Public repositories and code.",
+    "icon": "github",
+    "url": "https://github.com/mansoorXcoder"
+  },
+  {
+    "title": "LeetCode",
+    "category": "Coding profiles",
+    "description": "Data structures and algorithm practice.",
+    "icon": "code",
+    "url": "https://leetcode.com/u/mansoorXcoder"
+  },
+  {
+    "title": "Languages",
+    "category": "Technologies",
+    "tags": [
+      "Python",
+      "JavaScript",
+      "Java",
+      "C"
+    ],
+    "icon": "code"
+  },
+  {
+    "title": "Web development",
+    "category": "Technologies",
+    "tags": [
+      "HTML",
+      "CSS",
+      "React",
+      "Tailwind CSS"
+    ],
+    "icon": "tech"
+  },
+  {
+    "title": "AI & Data Science",
+    "category": "Technologies",
+    "tags": [
+      "Machine learning",
+      "NLP",
+      "Prompt engineering"
+    ],
+    "icon": "spark"
+  },
+  {
+    "title": "Developer tools",
+    "category": "Tools",
+    "tags": [
+      "Git",
+      "GitHub",
+      "Cloudflare Pages"
+    ],
+    "icon": "tools"
+  }
+]

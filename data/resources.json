@@ -1,0 +1,37 @@
+[
+  {
+    "title": "MDN Web Docs",
+    "category": "Learning",
+    "icon": "book",
+    "url": "https://developer.mozilla.org/",
+    "description": "Documentation for HTML, CSS, JavaScript, and Web APIs."
+  },
+  {
+    "title": "Python Documentation",
+    "category": "Learning",
+    "icon": "code",
+    "url": "https://docs.python.org/3/",
+    "description": "The official language reference, tutorials, and standard library documentation."
+  },
+  {
+    "title": "Prompt Engineering Lab",
+    "category": "AI Tools",
+    "icon": "spark",
+    "url": "https://lab-8xa.pages.dev/",
+    "description": "A workspace for practicing and testing prompts."
+  },
+  {
+    "title": "Tailwind CSS",
+    "category": "Bookmarks",
+    "icon": "tech",
+    "url": "https://tailwindcss.com/",
+    "description": "Utility-first CSS documentation."
+  },
+  {
+    "title": "Lucide",
+    "category": "Bookmarks",
+    "icon": "tools",
+    "url": "https://lucide.dev/",
+    "description": "Open-source icons for web interfaces."
+  }
+]
