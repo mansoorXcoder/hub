@@ -1,41 +1,36 @@
 [
-    {
-        "value":  [
-                      {
-                          "title":  "Prompt Engineering Lab",
-                          "category":  "AI Tool",
-                          "status":  "Completed",
-                          "description":  "A live workspace for experimenting with structured prompts and refining prompts through practice.",
-                          "icon":  "spark",
-                          "tags":  [
-                                       "Prompt engineering",
-                                       "Cloudflare Pages"
-                                   ],
-                          "links":  [
-                                        {
-                                            "title":  "Open live project",
-                                            "url":  "https://lab-8xa.pages.dev/"
-                                        }
-                                    ]
-                      },
-                      {
-                          "title":  "Folio Reader",
-                          "category":  "Android App",
-                          "status":  "In Progress",
-                          "description":  "An offline ebook and comic reader with bookmarks, a notebook, reading habits, and multiple reading modes.",
-                          "icon":  "book",
-                          "tags":  [
-                                       "Java",
-                                       "Android"
-                                   ],
-                          "links":  [
-                                        {
-                                            "title":  "View repository",
-                                            "url":  "https://github.com/mansoorXcoder/codex_reader"
-                                        }
-                                    ]
-                      }
-                  ],
-        "Count":  2
-    }
+  {
+    "title": "Prompt Engineering Lab",
+    "category": "AI Tool",
+    "status": "Completed",
+    "description": "A live workspace for experimenting with structured prompts and refining prompts through practice.",
+    "icon": "spark",
+    "tags": [
+      "Prompt engineering",
+      "Cloudflare Pages"
+    ],
+    "links": [
+      {
+        "title": "Open live project",
+        "url": "https://lab-8xa.pages.dev/"
+      }
+    ]
+  },
+  {
+    "title": "Folio Reader",
+    "category": "Android App",
+    "status": "In Progress",
+    "description": "An offline ebook and comic reader with bookmarks, a notebook, reading habits, and multiple reading modes.",
+    "icon": "book",
+    "tags": [
+      "Java",
+      "Android"
+    ],
+    "links": [
+      {
+        "title": "View repository",
+        "url": "https://github.com/mansoorXcoder/codex_reader"
+      }
+    ]
+  }
 ]

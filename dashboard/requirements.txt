@@ -1,0 +1,2 @@
+# Python test tooling for the shared Codex environment
+pytest>=8.0.0

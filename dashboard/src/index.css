@@ -1,0 +1,231 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'Architects Daughter';
+  src: url('./assets/fonts/ArchitectsDaughter-Regular.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  /* Default Deep Forest fallback variables */
+  --theme-bg: #051F20;
+  --theme-card: #0B2B26;
+  --theme-surface: #163832;
+  --theme-surface-hover: #235347;
+  --theme-border: #235347;
+  --theme-border-dashed: rgba(142, 182, 155, 0.35);
+  --theme-accent: #8EB69B;
+  --theme-accent-soft: rgba(142, 182, 155, 0.15);
+  --theme-text-primary: #DAF1DE;
+  --theme-text-secondary: #8EB69B;
+  --theme-text-muted: rgba(218, 241, 222, 0.65);
+  --theme-grid-line: rgba(142, 182, 155, 0.08);
+  --theme-aura-glow: rgba(142, 182, 155, 0.22);
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--theme-bg);
+  color: var(--theme-text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Blueprint structural classes mirrored from wireframe_exact_web_layout.html */
+.blueprint-border {
+  border: 1.5px solid var(--theme-border);
+}
+
+.blueprint-grid-bg {
+  background-size: 18px 18px;
+  background-image:
+    linear-gradient(to right, var(--theme-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--theme-grid-line) 1px, transparent 1px);
+}
+
+/* Scrolling marquee streams */
+.stream-row-1 {
+  display: flex;
+  width: 200%;
+  animation: streamLeft 22s linear infinite;
+}
+
+.stream-row-2 {
+  display: flex;
+  width: 200%;
+  animation: streamRight 24s linear infinite;
+}
+
+.stream-row-1:hover, .stream-row-2:hover {
+  animation-play-state: paused;
+}
+
+.floating-card {
+  animation: floatSlow 5s ease-in-out infinite;
+}
+
+.pulse-glow-bg {
+  animation: pulseGlow 4s ease-in-out infinite;
+}
+
+.orbit-ring {
+  animation: orbitRotate 14s linear infinite;
+}
+
+@keyframes streamLeft {
+  from { transform: translateX(0%); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes streamRight {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0%); }
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-4px) rotate(0.5deg); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.35; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(1.08); }
+}
+
+@keyframes orbitRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Custom blueprint scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--theme-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--theme-border);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--theme-accent);
+}
+
+/* Profile Side Animation Keyframes */
+@keyframes animFloat {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-6px) rotate(1.5deg); }
+}
+
+@keyframes animPulse {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50% { transform: scale(1.1); opacity: 1; }
+}
+
+@keyframes animSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes animSwing {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(6deg); }
+}
+
+@keyframes animShimmer {
+  0%, 100% { opacity: 0.4; filter: brightness(0.9); }
+  50% { opacity: 1; filter: brightness(1.3); }
+}
+
+@keyframes animWave {
+  0%, 100% { transform: scaleY(0.4); opacity: 0.5; }
+  50% { transform: scaleY(1.2); opacity: 1; }
+}
+
+@keyframes animBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes animGlow {
+  0%, 100% { filter: drop-shadow(0 0 2px var(--theme-accent)); opacity: 0.75; }
+  50% { filter: drop-shadow(0 0 10px var(--theme-accent)); opacity: 1; }
+}
+
+@keyframes animDrift {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(4px, -5px); }
+}
+
+.anim-float-custom {
+  animation-name: animFloat;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.anim-pulse-custom {
+  animation-name: animPulse;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.anim-spin-custom {
+  animation-name: animSpin;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.anim-swing-custom {
+  animation-name: animSwing;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.anim-shimmer-custom {
+  animation-name: animShimmer;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.anim-wave-custom {
+  animation-name: animWave;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  transform-origin: bottom center;
+}
+
+.anim-bounce-custom {
+  animation-name: animBounce;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.anim-glow-custom {
+  animation-name: animGlow;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.anim-drift-custom {
+  animation-name: animDrift;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+/* Motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

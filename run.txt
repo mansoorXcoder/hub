@@ -1,8 +1,15 @@
-LOCAL PREVIEW
-From Personal-Hub, run:
-  python -m http.server 8765 --bind 127.0.0.1
-Open http://127.0.0.1:8765/. Use an HTTP server so browsers can fetch JSON.
+Personal Hub
 
-GITHUB PAGES
-Place the contents of Personal-Hub at the publishing root of a repository whose Pages source is set to branch root, or upload this directory as the artifact in a GitHub Pages workflow. Include .nojekyll. Keep the pages, components, assets, data, config, scripts, and styles folders together.
-After deployment, open pages/projects/, pages/portfolio/, and pages/resumes/ under your deployed base URL and refresh them. Use those deployed URLs for print and QR codes.
+From the repository root:
+  cd dashboard
+  npm ci
+  npm run dev
+
+Test and refresh the GitHub Pages root files:
+  node --test tests/hub_behavior.test.js
+  npm run build
+  python scripts/publish_pages.py
+
+For a full local preview from the repository root, use a static server that
+mounts this directory at /hub/. Vite's default development server previews
+the React dashboard independently.
