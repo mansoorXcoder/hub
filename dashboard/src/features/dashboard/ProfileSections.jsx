@@ -1,50 +1,11 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowDown, ArrowUpRight, Code2, GraduationCap, LayoutGrid, Sparkles } from 'lucide-react';
+import { Code2, GraduationCap, LayoutGrid, Sparkles } from 'lucide-react';
 import { ProfileAvatar } from '../../components/ProfileAvatar';
-import { PlatformIcon } from '../../components/PlatformIcon';
-import { ContentLink } from '../../components/PageStatus';
 import { ProfileSideAnimations } from '../../animations';
 import { profileConfig as profile } from '../../data/profile';
 import { initialProjects } from '../../data/projects';
-import { getActiveSocials } from '../../data/social';
 import { siteContent } from '../../data/site';
-import { routes } from '../../config/routes';
 import { Art } from './ui';
-
-const topSocials = getActiveSocials().filter(({ id }) => siteContent.home.quickAccounts.includes(id));
-const featured = initialProjects.find(project => project.id === siteContent.home.featuredProjectId) || initialProjects[0];
-
-export function HomeSection() {
-  return (
-    <section id="home" className="dash-hero" aria-labelledby="home-title">
-      <Art name={siteContent.home.image} className="dash-hero-art" eager />
-      <div className="dash-intro dash-panel">
-        <div className="dash-bento-decoration" aria-hidden="true"><i /><i /><i /><i /></div>
-        <div className="dash-status"><i />{profile.status.label}</div>
-        <h1 id="home-title"><span>{siteContent.home.greeting}</span>{profile.name}</h1>
-        <p className="dash-tagline">{profile.tagline}</p>
-        <p className="dash-intro-bio">{profile.aboutWireframe}</p>
-        <div className="dash-actions">
-          <Link className="dash-button dash-primary" to={routes.projects}>Explore Projects <ArrowUpRight size={16} /></Link>
-          <Link className="dash-button" to={routes.about}>About Me <ArrowDown size={15} /></Link>
-        </div>
-        {featured && <ContentLink className="dash-featured" href={featured.demoUrl || featured.githubUrl} target="_blank" rel="noreferrer">
-          <Art name="canal" alt="" />
-          <span><small>Featured project</small><strong>{featured.name}</strong></span>
-          <ArrowUpRight size={18} />
-        </ContentLink>}
-      </div>
-      <div className="dash-hero-bar dash-panel">
-        <div className="dash-hero-links">
-          {topSocials.map(account => <ContentLink className="dash-icon-button" key={account.id} href={account.profileUrl} target="_blank" rel="noreferrer" aria-label={account.platform}><PlatformIcon name={account.id} className="dash-social-icon" /></ContentLink>)}
-          <Link className="dash-icon-button" to={routes.animations} title="Animations Studio" aria-label="Animations Studio"><Sparkles size={18} /></Link>
-        </div>
-        <span className="dash-handle">{profile.handle}</span>
-      </div>
-    </section>
-  );
-}
 
 export function AboutSection() {
   return (

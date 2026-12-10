@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { BriefcaseBusiness, FileText, Flower2, GraduationCap, Home, LayoutGrid, Mail, Moon, Settings2, Share2, Sparkles, Sun, UserRound } from 'lucide-react';
+import { Flower2, Moon, Settings2, Sparkles, Sun } from 'lucide-react';
+import { hubLinks, PageLinks } from '../../components/HubNavigation';
 import { AppearanceSettings } from '../../components/AppearanceSettings';
 import { useTheme } from '../../context/ThemeContext';
 import { profileConfig as profile } from '../../data/profile';
@@ -9,21 +10,7 @@ import { pageTitles, routes } from '../../config/routes';
 import { assetUrl } from '../../lib/webUrl';
 import './dashboard.css';
 
-const links = [
-  ['home', 'Home', Home], ['about', 'About', UserRound], ['projects', 'Projects', LayoutGrid],
-  ['showcase', 'Portfolio', BriefcaseBusiness], ['credentials', 'Certificates', GraduationCap],
-  ['resumes', 'Résumés', FileText], ['connections', 'Connections', Share2],
-  ['animations', 'Animations', Sparkles], ['contact', 'Contact', Mail],
-];
-const quickLinks = links.filter(([page]) => ['home', 'about', 'projects', 'connections', 'contact'].includes(page));
-
-function PageLinks({ items, page, compact = false }) {
-  return items.map(([id, label, Icon]) => (
-    <Link key={id} to={routes[id]} aria-current={page === id ? 'page' : undefined} aria-label={compact ? label : undefined} title={compact ? label : undefined}>
-      {compact ? <Icon size={18} aria-hidden="true" /> : label}
-    </Link>
-  ));
-}
+const quickLinks = hubLinks.filter(([page]) => ['home', 'about', 'projects', 'connections', 'contact'].includes(page));
 
 export function Dashboard({ page, children }) {
   const { mode, toggleMode } = useTheme();
@@ -35,12 +22,14 @@ export function Dashboard({ page, children }) {
 
   useEffect(() => {
     document.title = `${pageTitles[page] || 'Page not found'} · ${profile.name}`;
-    if (previousPath.current !== pathname) main.current?.focus({ preventScroll: true });
+    if (previousPath.current !== pathname) (main.current || document.querySelector('[data-home-main]'))?.focus({ preventScroll: true });
     previousPath.current = pathname;
     const section = hash && document.getElementById(hash.slice(1));
     if (section) section.scrollIntoView({ block: 'start', behavior: 'instant' });
     else window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   }, [page, pathname, hash]);
+
+  if (page === 'home') return children;
 
   return (
     <div className="anime-dashboard" style={background ? { '--dash-wallpaper': `url(${JSON.stringify(background)})` } : undefined}>
@@ -55,7 +44,7 @@ export function Dashboard({ page, children }) {
             <span>{profile.shortName}<small>{siteContent.brandSubtitle}</small></span>
           </Link>
           <nav aria-label="Main navigation" className="dash-nav">
-            <PageLinks items={links} page={page} />
+            <PageLinks page={page} />
           </nav>
           <div className="dash-tools">
             <button className="dash-icon-button" type="button" onClick={toggleMode} aria-label={mode === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}>

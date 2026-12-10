@@ -24,3 +24,7 @@ shortcuts and artwork selections. Register local images in
 Use the collections under `src/data/` to update projects, credentials,
 résumés, platform profiles and bookmarks. See [MEMORY_MAP.md](MEMORY_MAP.md)
 for file ownership and publishing details.
+
+For the welcome homepage, change messages, the handwritten name, social
+icons and image presets in `src/data/welcome.js`. The wallpaper panel
+previews changes until Apply. Settings and custom uploads stay in the browser.

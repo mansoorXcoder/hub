@@ -1,11 +1,5 @@
 export const siteContent = {
   brandSubtitle: 'Personal Digital Hub',
-  home: {
-    greeting: 'Hello, I’m',
-    featuredProjectId: 1,
-    quickAccounts: ['github', 'linkedin', 'instagram', 'leetcode'],
-    image: 'station-portrait',
-  },
   about: {
     image: 'coastal-portrait',
     experience: 'Web development and machine learning',

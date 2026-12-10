@@ -1,5 +1,6 @@
-import React, { createContext, useContext, useState, useLayoutEffect } from 'react';
+import React, { createContext, useContext, useState, useLayoutEffect, useEffect } from 'react';
 import { THEME_PALETTES, DEFAULT_PALETTE, DEFAULT_MODE } from '../data/themes';
+import { resolveThemeMode } from './themeMode';
 
 const ThemeContext = createContext(null);
 
@@ -13,14 +14,24 @@ export function ThemeProvider({ children }) {
     }
   });
 
-  const [mode, setMode] = useState(() => {
+  const [modePreference, setMode] = useState(() => {
     try {
       const saved = localStorage.getItem('hub_theme_mode');
-      return saved === 'light' || saved === 'dark' ? saved : DEFAULT_MODE;
+      return ['light', 'dark', 'system'].includes(saved) ? saved : DEFAULT_MODE;
     } catch {
       return DEFAULT_MODE;
     }
   });
+
+  const [systemDark, setSystemDark] = useState(() => window.matchMedia('(prefers-color-scheme: dark)').matches);
+  const mode = resolveThemeMode(modePreference, systemDark);
+
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+    const update = () => setSystemDark(media.matches);
+    media.addEventListener('change', update);
+    return () => media.removeEventListener('change', update);
+  }, []);
 
   // Apply CSS variables dynamically whenever palette or mode changes
   useLayoutEffect(() => {
@@ -55,14 +66,14 @@ export function ThemeProvider({ children }) {
 
     try {
       localStorage.setItem('hub_theme_palette', palette);
-      localStorage.setItem('hub_theme_mode', mode);
+      localStorage.setItem('hub_theme_mode', modePreference);
     } catch (e) {
       // Ignore storage errors in private browsing
     }
-  }, [palette, mode]);
+  }, [palette, mode, modePreference]);
 
   const toggleMode = () => {
-    setMode((prev) => (prev === 'dark' ? 'light' : 'dark'));
+    setMode(mode === 'dark' ? 'light' : 'dark');
   };
 
   const selectPalette = (newPalette) => {
@@ -78,6 +89,7 @@ export function ThemeProvider({ children }) {
       value={{
         palette,
         mode,
+        modePreference,
         currentTheme,
         setPalette: selectPalette,
         setMode,

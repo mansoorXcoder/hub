@@ -63,3 +63,21 @@ test('contact draft preserves punctuation and message lines', () => {
   assert.equal(draft.searchParams.get('subject'), 'Hello +');
   assert.equal(draft.searchParams.get('body'), 'One\nTwo\r\n\r\nFrom: A & B <a@example.com>');
 });
+
+test('welcome preferences preserve valid values and sanitize stored selections', async () => {
+  const { appearanceDefaults, normalizePreferences, readWelcomePreferences } = await import('../src/features/welcome/preferences.js');
+  const options = { wallpaper: [{ id: 'moonlit-garden' }, { id: 'sunset' }], portrait: [{ id: 'welcome-portrait' }] };
+  const value = normalizePreferences({ wallpaper: 'sunset', portrait: 'custom', opacity: 500, interval: -1, glow: NaN, accent: 'invalid', animations: false, autoPlay: false }, options);
+  assert.deepEqual(value, { ...appearanceDefaults, wallpaper: 'sunset', portrait: 'custom', opacity: 82, interval: 2, animations: false, autoPlay: false });
+  const fallback = readWelcomePreferences({ getItem: () => '{invalid' }, options);
+  assert.equal(fallback.wallpaper, 'moonlit-garden');
+  assert.equal(fallback.opacity, appearanceDefaults.opacity);
+});
+
+test('system theme follows the device while explicit themes override it', async () => {
+  const { resolveThemeMode } = await import('../src/context/themeMode.js');
+  assert.equal(resolveThemeMode('system', true), 'dark');
+  assert.equal(resolveThemeMode('system', false), 'light');
+  assert.equal(resolveThemeMode('dark', false), 'dark');
+  assert.equal(resolveThemeMode('light', true), 'light');
+});

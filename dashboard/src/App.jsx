@@ -5,15 +5,18 @@ import { ToastProvider } from './components/Toast';
 import { PageBoundary, PageStatus } from './components/PageStatus';
 import { canonicalLocation, legacyRoutes, routes } from './config/routes';
 import { Dashboard } from './features/dashboard/Dashboard';
-import { AboutSection, HomeSection } from './features/dashboard/ProfileSections';
+import { AboutSection } from './features/dashboard/ProfileSections';
 import { ProjectsSection } from './features/dashboard/ProjectsSection';
 import { ContactSection, CredentialsSection, NetworkSection, PortfolioSection } from './features/dashboard/Sections';
+
+const WelcomePage = lazy(() => import('./features/welcome/WelcomePage')
+  .then(module => ({ default: module.WelcomePage })));
 
 const AnimationDemoPage = lazy(() => import('./features/animations/AnimationDemoPage')
   .then(module => ({ default: module.AnimationDemoPage })));
 
 const pages = {
-  home: <HomeSection />,
+  home: <WelcomePage />,
   about: <AboutSection />,
   projects: <ProjectsSection />,
   showcase: <PortfolioSection />,

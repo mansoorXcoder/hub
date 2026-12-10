@@ -16,6 +16,7 @@ classic.html. Resources retains the original pages/resources directory.
 
 | Location | Responsibility |
 | --- | --- |
+| `src/features/welcome/` | Homepage glass layout, live image previews, carousel and local appearance controls |
 | `src/config/routes.js`, `src/main.jsx`, `src/App.jsx` | Browser routing, canonical paths, historical URL aliases and page selection |
 | `scripts/staticPages.js`, `vite.config.js` | Emit standalone HTML for canonical pages, legacy paths and the Pages 404 |
 | `src/features/dashboard/Dashboard.jsx`, `dashboard.css` | Shared layout, navigation and responsive theme styling |
@@ -42,3 +43,11 @@ Run `npm run build` and upload the contents of `dist/` to a Pages artifact,
 or use the branch-published repository’s `dashboard/scripts/publish_pages.py`
 to copy the generated pages and assets into the published repository root.
 See [README.md](README.md) for preview and verification commands.
+
+## Homepage preferences
+
+Edit the message slides, media choices, display signature and social dock in
+`src/data/welcome.js`. Settings use `hub_welcome_preferences_v1` in
+localStorage. Applied uploads are resized and stored in `hub_welcome_images`
+in IndexedDB. The shared `hub_theme_mode` preference supports light, dark
+and system modes. Homepage-specific settings apply only to the welcome page.
