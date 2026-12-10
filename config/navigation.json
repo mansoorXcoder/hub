@@ -7,27 +7,27 @@
   {
     "id": "social",
     "label": "Social & Gaming",
-    "path": "pages/social/"
+    "path": "classic-pages/social/"
   },
   {
     "id": "tech",
     "label": "Tech Hub",
-    "path": "pages/tech/"
+    "path": "classic-pages/tech/"
   },
   {
     "id": "projects",
     "label": "Projects",
-    "path": "pages/projects/"
+    "path": "classic-pages/projects/"
   },
   {
     "id": "portfolio",
     "label": "Portfolio",
-    "path": "pages/portfolio/"
+    "path": "classic-pages/portfolio/"
   },
   {
     "id": "resumes",
     "label": "Resumes",
-    "path": "pages/resumes/"
+    "path": "classic-pages/resumes/"
   },
   {
     "id": "resources",

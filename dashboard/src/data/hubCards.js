@@ -12,7 +12,7 @@ export const homeWireframeCards = [
     id: 'socialhub',
     title: 'Social Media',
     subtitle: 'Connect',
-    route: routes.social,
+    route: routes.connections + '#social',
     status: 'active',
     badge: 'Screen 2',
     description: 'Verified social handles, developer profiles, and direct channels.'
@@ -39,7 +39,7 @@ export const homeWireframeCards = [
     id: 'techhub',
     title: 'Tech Hub',
     subtitle: 'Resources',
-    route: routes.techhub,
+    route: routes.connections + '#tech-hub',
     status: 'active',
     badge: 'Screen 5',
     description: 'Sparkle tech header, dual-direction ticker marquees & link block.'

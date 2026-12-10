@@ -1,17 +1,46 @@
-import React, { useEffect } from 'react';
-import { Routes, Route, useLocation } from 'react-router-dom';
+import React, { lazy, Suspense } from 'react';
+import { Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom';
 import { ThemeProvider } from './context/ThemeContext';
 import { ToastProvider } from './components/Toast';
-import { routes } from './config/routes';
+import { PageBoundary, PageStatus } from './components/PageStatus';
+import { canonicalLocation, legacyRoutes, routes } from './config/routes';
 import { Dashboard } from './features/dashboard/Dashboard';
-import { AnimationDemoPage } from './features/animations/AnimationDemoPage';
+import { AboutSection, HomeSection } from './features/dashboard/ProfileSections';
+import { ProjectsSection } from './features/dashboard/ProjectsSection';
+import { ContactSection, CredentialsSection, NetworkSection, PortfolioSection } from './features/dashboard/Sections';
 
-function AnimationPage() {
-  const { pathname } = useLocation();
-  useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-  }, [pathname]);
-  return <main><AnimationDemoPage /></main>;
+const AnimationDemoPage = lazy(() => import('./features/animations/AnimationDemoPage')
+  .then(module => ({ default: module.AnimationDemoPage })));
+
+const pages = {
+  home: <HomeSection />,
+  about: <AboutSection />,
+  projects: <ProjectsSection />,
+  showcase: <PortfolioSection />,
+  credentials: <CredentialsSection page="certificates" />,
+  resumes: <CredentialsSection page="resumes" />,
+  connections: <NetworkSection />,
+  contact: <ContactSection />,
+  animations: <AnimationDemoPage />,
+};
+
+function PageLayout() {
+  const location = useLocation();
+  const canonical = canonicalLocation(location);
+  if (canonical && canonical !== location.pathname + location.search + location.hash) {
+    return <Navigate to={canonical} replace />;
+  }
+
+  const page = Object.keys(routes).find(key => routes[key] === location.pathname);
+  return (
+    <Dashboard page={page}>
+      <PageBoundary key={location.pathname}>
+        <Suspense fallback={<PageStatus type="loading" />}>
+          <Outlet />
+        </Suspense>
+      </PageBoundary>
+    </Dashboard>
+  );
 }
 
 export function App() {
@@ -19,10 +48,11 @@ export function App() {
     <ThemeProvider>
       <ToastProvider>
         <Routes>
-          <Route path={routes.animations} element={<AnimationPage />} />
-          <Route path={routes.animationAlias} element={<AnimationPage />} />
-          <Route path="/:section?" element={<Dashboard />} />
-          <Route path="*" element={<Dashboard />} />
+          <Route element={<PageLayout />}>
+            {Object.entries(pages).map(([page, element]) => <Route key={page} path={routes[page]} element={element} />)}
+            {Object.keys(legacyRoutes).map(path => <Route key={path} path={path} />)}
+            <Route path="*" element={<PageStatus type="missing" />} />
+          </Route>
         </Routes>
       </ToastProvider>
     </ThemeProvider>

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { User } from 'lucide-react';
+import { assetUrl } from '../lib/webUrl';
 import { profileConfig } from '../data/profile';
 import { getActiveAvatarUrl } from '../data/avatars';
 
@@ -25,10 +26,10 @@ export function ProfileAvatar({
   className = '',
 }) {
   // Resolve src: prop → active avatar from avatars.js → empty
-  const resolvedSrc = src !== undefined ? src : getActiveAvatarUrl();
+  const resolvedSrc = assetUrl(src !== undefined ? src : getActiveAvatarUrl(), true);
 
-  const [imageError, setImageError] = useState(false);
-  const hasValidSrc = resolvedSrc && resolvedSrc.trim() !== '' && !imageError;
+  const [failedSrc, setFailedSrc] = useState(null);
+  const hasValidSrc = resolvedSrc && resolvedSrc !== failedSrc;
 
   return (
     <div className={`relative inline-block ${className}`}>
@@ -40,7 +41,7 @@ export function ProfileAvatar({
             src={resolvedSrc}
             alt={alt}
             className="w-full h-full object-cover"
-            onError={() => setImageError(true)}
+            onError={() => setFailedSrc(resolvedSrc)}
           />
         ) : fallbackText ? (
           <span className="font-mono font-bold text-sm text-theme-accent select-none">

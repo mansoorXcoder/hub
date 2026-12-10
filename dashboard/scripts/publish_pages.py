@@ -1,9 +1,12 @@
+from argparse import ArgumentParser
 from pathlib import Path
 import shutil
 
 dashboard = Path(__file__).resolve().parents[1]
 root = dashboard.parent
-dist = dashboard / 'dist'
+parser = ArgumentParser(description='Copy a Vite build to the GitHub Pages repository root.')
+parser.add_argument('--dist', type=Path, default=dashboard / 'dist')
+dist = parser.parse_args().dist.resolve()
 assets = dist / 'assets' / 'dashboard'
 destination = root / 'assets' / 'dashboard'
 
@@ -15,9 +18,11 @@ if not (root / 'classic.html').is_file():
 destination.mkdir(parents=True, exist_ok=True)
 for asset in assets.iterdir():
     shutil.copy2(asset, destination / asset.name)
-for page in ('index.html', '404.html'):
-    content = (dist / page).read_bytes().replace(b'\r\r\n', b'\n').replace(b'\r\n', b'\n')
-    (root / page).write_bytes(b'\n'.join(line.rstrip() for line in content.split(b'\n')))
+for page in dist.rglob('*.html'):
+    output = root / page.relative_to(dist)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    content = page.read_bytes().replace(b'\r\r\n', b'\n').replace(b'\r\n', b'\n')
+    output.write_bytes(b'\n'.join(line.rstrip() for line in content.split(b'\n')))
 for old_asset in destination.iterdir():
     if old_asset.is_file() and not (assets / old_asset.name).exists():
         old_asset.unlink()

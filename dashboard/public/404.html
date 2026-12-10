@@ -1,18 +1,9 @@
-<!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="utf-8">
-    <title>Pathan Mansoor Ali Khan · Personal Digital Hub</title>
-    <script>
-      const base = '/hub/';
-      const { pathname, search, hash } = window.location;
-      const path = pathname.startsWith(base) ? pathname.slice(base.length) : '';
-      const route = path.replace(/^\/+|\/+$/g, '');
-      if (route || pathname !== base) {
-        window.location.replace(base + '#/' + route + search + hash);
-      }
-    </script>
-  </head>
-  <body>
-  </body>
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found</title>
+  <h1>Page not found</h1>
+  <p>This address does not match a page on the Hub.</p>
+  <a href="/hub/">Return to the Hub</a>
 </html>

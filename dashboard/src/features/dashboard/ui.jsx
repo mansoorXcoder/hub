@@ -1,15 +1,10 @@
 import React from 'react';
-import stationPortrait from '../../assets/illustrations/station-portrait.webp';
-import coastalPortrait from '../../assets/illustrations/coastal-portrait.webp';
-import eveningPortrait from '../../assets/illustrations/evening-portrait.webp';
-import torii from '../../assets/landscapes/torii.webp';
-import canal from '../../assets/landscapes/canal.webp';
-import railway from '../../assets/landscapes/railway.webp';
+import { SafeImage } from '../../components/PageStatus';
+import { artwork, fallbackArtwork } from '../../data/artwork';
 
-const images = { 'station-portrait': stationPortrait, 'coastal-portrait': coastalPortrait, 'evening-portrait': eveningPortrait, torii, canal, railway };
-
-export function Art({ name, alt = '', className = '', eager = false }) {
-  return <img className={className} src={images[name]} width="512" height="512" alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" fetchPriority={eager ? 'high' : undefined} />;
+export function Art({ name, src, alt, className = '', eager = false }) {
+  const image = Object.hasOwn(artwork, name) ? artwork[name] : {};
+  return <SafeImage className={className} src={src || image.src} fallback={src && image.src ? image.src : fallbackArtwork} width="512" height="512" alt={alt ?? image.alt ?? ''} loading={eager ? 'eager' : 'lazy'} decoding="async" fetchPriority={eager ? 'high' : undefined} />;
 }
 
 export function Filters({ label, options, value, onChange }) {

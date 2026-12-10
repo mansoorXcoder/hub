@@ -31,15 +31,28 @@ test('invalid saved data and unsafe links are ignored', () => {
 });
 
 
-import { readFileSync } from 'node:fs';
-import { runInNewContext } from 'node:vm';
+import { canonicalLocation, routes } from '../src/config/routes.js';
+import { assetUrl } from '../src/lib/webUrl.js';
 
-test('Pages fallback preserves the route and query and redirects within the site', () => {
-  const html = readFileSync(new URL('../public/404.html', import.meta.url), 'utf8');
-  const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
-  const location = new URL('https://owner.github.io/hub/projects/?from=link');
-  location.replace = target => { assert.equal(target, '/hub/#/projects?from=link'); };
-  runInNewContext(script, { window: { location } });
+test('permanent paths are distinct and existing links preserve queries and anchors', () => {
+  assert.equal(new Set(Object.values(routes)).size, Object.keys(routes).length);
+  assert.equal(routes.projects, '/pages/projects/');
+  assert.equal(routes.connections, '/pages/connections/');
+  assert.equal(routes.resumes, '/pages/resumes/');
+  assert.equal(canonicalLocation({ pathname: '/pages/projects', search: '?from=share' }), '/pages/projects/?from=share');
+  assert.equal(canonicalLocation({ pathname: '/pages/social/' }), '/pages/connections/#social');
+  assert.equal(canonicalLocation({ pathname: '/', hash: '#/techhub?from=share' }), '/pages/connections/?from=share#tech-hub');
+  assert.equal(canonicalLocation({ pathname: '/demo/animations', hash: '#controls' }), '/pages/animations/#controls');
+  assert.equal(canonicalLocation({ pathname: '/unknown' }), null);
+  assert.equal(canonicalLocation({ pathname: '/', hash: '#//example.com' }), '/#//example.com');
+});
+
+test('asset URLs accept bundled assets and reject unsafe paths', () => {
+  assert.equal(assetUrl('/hub/assets/photo.webp'), '/hub/assets/photo.webp');
+  assert.equal(assetUrl('data:image/png;base64,aaa', true), 'data:image/png;base64,aaa');
+  for (const value of ['data:image/png;base64,aaa', '/\\example.com', '//other.test', '/%5Cother.test', 'javascript:alert(1)']) {
+    assert.equal(assetUrl(value), null);
+  }
 });
 
 test('contact draft preserves punctuation and message lines', () => {

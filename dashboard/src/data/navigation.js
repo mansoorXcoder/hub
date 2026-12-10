@@ -24,7 +24,7 @@ export const navItems = [
   {
     id: 'social',
     label: 'Social Media',
-    path: routes.social,
+    path: routes.connections + '#social',
     icon: 'share2',
     status: 'active',
     badge: 'Screen 2',
@@ -51,7 +51,7 @@ export const navItems = [
   {
     id: 'techhub',
     label: 'Tech Hub',
-    path: routes.techhub,
+    path: routes.connections + '#tech-hub',
     icon: 'cpu',
     status: 'active',
     badge: 'Screen 5',

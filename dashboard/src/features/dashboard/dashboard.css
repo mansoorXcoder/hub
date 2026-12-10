@@ -13,7 +13,7 @@
 
   min-height: 100vh;
   color: var(--dash-ink);
-  background: radial-gradient(ellipse at top, color-mix(in srgb, #79d9ef 17%, transparent), transparent 46rem), var(--dash-bg);
+  background: radial-gradient(ellipse at top, color-mix(in srgb, #79d9ef 17%, transparent), transparent 46rem), var(--dash-wallpaper, none) center top / cover fixed, var(--dash-bg);
   font-size: 0.9375rem;
   line-height: 1.55;
 }
@@ -27,7 +27,7 @@
 }
 .anime-dashboard [id] { scroll-margin-top: 100px; }
 .dash-main :is(h1, h2, h3, p, ul, dl, dd) { margin: 0; }
-.dash-main h2 {
+.dash-section h1 {
   font: 700 clamp(2rem, 4.4vw, 3.1rem)/1.06 var(--dash-heading);
   letter-spacing: -0.04em;
   margin-bottom: 0.55rem;
@@ -164,15 +164,15 @@
 .dash-study dd { margin-bottom: .4rem; color: var(--dash-muted); }
 .dash-filters { flex-wrap: wrap; gap: .3rem; }
 .dash-filters button { border: 1px solid var(--dash-line); }
-.dash-project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .88rem; }
+
 .dash-project, .dash-work-grid article, .dash-account {
   border: 1px solid var(--dash-line); border-radius: 15px; overflow: hidden;
   background: var(--dash-surface); transition: transform .23s, box-shadow .23s;
 }
 .dash-project:hover, .dash-account:hover { transform: translateY(-3px); box-shadow: var(--dash-shadow); }
-.dash-project { display: flex; flex-direction: column; }
+.dash-project { display: flex; flex: 0 0 clamp(185px, 26%, 245px); scroll-snap-align: start; flex-direction: column; }
 .dash-project-image { position: relative; }
-.dash-project-image img { width: 100%; height: clamp(120px, 15vw, 200px); object-position: center 53%; }
+.dash-project-image img { width: 100%; height: auto; aspect-ratio: 2 / 1; object-position: center 53%; }
 .dash-project-image > span {
   position: absolute; bottom: .55rem; left: .65rem; border-radius: 99px; background: #b8effc;
   color: #102d44; font-size: .71rem; font-weight: 750; padding: .18rem .58rem;
@@ -209,9 +209,9 @@
 .dash-kicker { color: var(--dash-accent); font-size: .72rem; font-weight: 750; }
 .dash-milestones { margin-bottom: 0; }
 .dash-carousel { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .5rem; }
-.dash-credential-track { display: flex; gap: 14px; overflow-x: auto; padding: 2px 1px 6px; scroll-snap-type: x mandatory; scroll-behavior: smooth; }
+.dash-carousel-track { display: flex; position: relative; gap: 12px; overflow-x: auto; padding: 2px 1px 6px; scroll-snap-type: x mandatory; scroll-behavior: smooth; }
 .dash-credential {
-  flex: 0 0 clamp(242px, 43%, 330px); scroll-snap-align: start; padding: .85rem; border-radius: 14px;
+  flex: 0 0 clamp(196px, 29%, 252px); scroll-snap-align: start; padding: .85rem; border-radius: 14px;
   border: 1px solid #d6ab53; background: linear-gradient(135deg, #eabc5520, transparent 55%), var(--dash-paper);
 }
 .dash-credential-decoration { display: flex; align-items: center; gap: .45rem; margin-bottom: .25rem; }
@@ -239,7 +239,7 @@
 .dash-contact button[type='submit'] { width: 100%; }
 .dash-footer { display: flex; justify-content: space-between; gap: .75rem; flex-wrap: wrap; padding: .2rem 0 1.5rem; font-size: .78rem; color: var(--dash-muted); }
 .dash-footer div { display: flex; gap: 1rem; flex-wrap: wrap; }
-.dash-footer a { color: var(--dash-accent); }
+.dash-footer :is(a, button) { color: var(--dash-accent); }
 @media (max-width: 1090px) {
   .dash-header-inner { flex-wrap: wrap; gap: .35rem .75rem; min-height: 0; }
   .dash-nav { order: 3; flex: 1 0 100%; overflow-x: auto; scrollbar-width: thin; }
@@ -262,12 +262,11 @@
   .dash-hero, .dash-about, .dash-portfolio { grid-template-columns: minmax(0, 1fr); }
   .dash-hero-art { min-height: 0; height: auto; aspect-ratio: 1.22; }
   .dash-section-art, .dash-portfolio .dash-section-art { max-height: 300px; }
-  .dash-project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .dash-contact { grid-template-columns: minmax(0, 1fr); }
   .dash-contact > .dash-contact-left { height: 130px; min-height: 0; }
 }
 @media (max-width: 435px) {
-  .dash-project-grid, .dash-work-grid, .dash-network { grid-template-columns: minmax(0, 1fr); }
+  .dash-work-grid, .dash-network { grid-template-columns: minmax(0, 1fr); }
   .dash-network > img { height: 150px; min-height: 0; }
   .dash-add-form { grid-template-columns: minmax(0, 1fr); }
   .dash-credential { flex-basis: 100%; }
@@ -275,6 +274,29 @@
   .dash-carousel > button { width: 29px; height: 34px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  :root:has(.anime-dashboard), .dash-credential-track { scroll-behavior: auto; }
+  :root:has(.anime-dashboard), .dash-carousel-track { scroll-behavior: auto; }
   .anime-dashboard *, .anime-dashboard *::before, .anime-dashboard *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+.dash-status-card { padding: 1rem; display: grid; gap: .45rem; }
+.dash-status-card strong { font-size: 1rem; }
+.dash-link-note { display: block; color: var(--dash-muted); }
+.dash-main { min-height: calc(100vh - 10rem); align-content: start; grid-template-rows: 1fr auto; }
+.dash-main > :first-child { min-width: 0; }
+.dash-carousel-track:focus-visible { outline: 2px solid var(--dash-accent); outline-offset: 2px; }
+.dash-connections { grid-template-columns: 1.15fr 1.15fr .8fr 1.15fr; }
+.dash-connections > img { min-height: 0; height: auto; aspect-ratio: 16 / 9; object-fit: contain; background: var(--dash-surface); }
+.dash-connections > section { min-width: 0; }
+.dash-connections > section:nth-child(3) .dash-network-grid { grid-template-columns: minmax(0, 1fr); }
+.dash-network-title { font-weight: 750; }
+@media (max-width: 1000px) {
+  .dash-connections { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .dash-connections { grid-template-columns: minmax(0, 1fr); }
+  .dash-connections > img { width: 100%; }
+  .dash-project, .dash-credential { flex-basis: min(85%, 240px); }
+  .dash-carousel { grid-template-columns: 30px minmax(0, 1fr) 30px; gap: .3rem; }
+  .dash-carousel > button { width: 30px; height: 38px; }
+  .dash-form :is(input, textarea) { font-size: 1rem; }
 }

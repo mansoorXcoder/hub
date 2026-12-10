@@ -16,7 +16,18 @@
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📐</text></svg>" />
   </head>
   <body class="min-h-screen antialiased">
-    <div id="root"></div>
+    <div id="root">
+      <p id="hub-loading" role="status">Loading Personal Hub...</p>
+      <noscript>Enable JavaScript to view the Personal Hub.</noscript>
+    </div>
+    <script>
+      window.addEventListener('error', (event) => {
+        const loading = document.getElementById('hub-loading');
+        if (loading && (event.error || event.target instanceof HTMLScriptElement)) {
+          loading.textContent = 'Something went wrong. Refresh this page to try again.';
+        }
+      }, true);
+    </script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
