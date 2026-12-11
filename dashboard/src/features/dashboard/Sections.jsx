@@ -1,29 +1,18 @@
-import React, { useState } from 'react';
-import { ArrowUpRight, Award, Check, Copy, Download, FileText, MapPin, Send } from 'lucide-react';
+import React from 'react';
+import { ArrowUpRight, Check, Copy, Download } from 'lucide-react';
 import { PlatformIcon } from '../../components/PlatformIcon';
-import { ContentLink, PageStatus, SafeImage } from '../../components/PageStatus';
+import { ContentLink, PageStatus } from '../../components/PageStatus';
 import { useToast } from '../../components/Toast';
 import { profileConfig as profile } from '../../data/profile';
 import { siteContent } from '../../data/site';
 import { pageTitles } from '../../config/routes';
 import { getActiveSocials } from '../../data/social';
 import { curatedBookmarks, techStream1, techStream2 } from '../../data/techhub';
-import { cvContent, cvFileName, milestoneTicker, portfolioWorks } from '../../data/showcase';
-import { certificates, roleResumes } from '../../data/credentials';
-import { contactDraft } from './contactDraft.js';
-import { Art, Filters } from './ui';
-import { Carousel } from './Carousel';
+import { milestoneTicker, portfolioWorks } from '../../data/showcase';
+import { downloadCv } from '../credentials/downloadCv';
+import { Art } from './ui';
 
 const accounts = getActiveSocials();
-
-function downloadCv() {
-  const url = URL.createObjectURL(new Blob([cvContent], { type: 'text/plain;charset=utf-8' }));
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = cvFileName;
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
 
 export function PortfolioSection() {
   const featured = portfolioWorks[0];
@@ -47,59 +36,6 @@ export function PortfolioSection() {
         </article>)}
       </div>
       <div className="dash-chips dash-milestones">{[...new Set(milestoneTicker)].map(milestone => <span key={milestone}>{milestone}</span>)}</div>
-    </section>
-  );
-}
-
-const education = {
-  id: 'education',
-  ...siteContent.credentials.education,
-  organization: profile.institution,
-  category: 'Education',
-  description: profile.year,
-};
-const generalResume = {
-  id: 'resume',
-  ...siteContent.credentials.generalResume,
-  organization: profile.name,
-  category: 'Résumé',
-};
-const certificateEntries = certificates.map(entry => ({ ...entry, category: 'Certificates' }));
-const resumeEntries = [generalResume, ...roleResumes];
-
-export function CredentialsSection({ page }) {
-  const isResumePage = page === 'resumes';
-  const [filter, setFilter] = useState(certificateEntries.length ? 'Certificates' : 'Education');
-  const [showResume, setShowResume] = useState(false);
-  const entries = isResumePage ? resumeEntries : filter === 'Education' ? [education] : certificateEntries;
-  const title = isResumePage ? pageTitles.resumes : pageTitles.credentials;
-
-  return (
-    <section id={page} className="dash-panel dash-section" aria-labelledby="credentials-title">
-      <div className="dash-section-header">
-        <div><h1 id="credentials-title">{title}</h1><p>{isResumePage ? siteContent.credentials.resumeDescription : siteContent.credentials.certificateDescription}</p></div>
-        {!isResumePage && <Filters label="Credential category" options={['Certificates', 'Education']} value={filter} onChange={setFilter} />}
-      </div>
-      {entries.length ? (
-        <Carousel label={title} itemLabel="credential" resetKey={isResumePage ? page : filter}>
-          {entries.map(entry => <article className="dash-credential" key={entry.id}>
-            <div className="dash-credential-decoration">
-              {entry.logo ? <SafeImage src={entry.logo} alt={entry.organization + ' logo'} width="30" height="30" /> : <Award size={25} />}
-              <span>{entry.category}</span>
-            </div>
-            <h3>{entry.title}</h3><strong>{entry.organization}</strong>{entry.description && <p>{entry.description}</p>}
-            {entry.id === 'resume' && <div className="dash-actions">
-              <button type="button" className="dash-button" aria-expanded={showResume} onClick={() => setShowResume(!showResume)}><FileText size={15} /> {showResume ? 'Hide' : 'View'}</button>
-              <button type="button" className="dash-button" onClick={downloadCv}><Download size={15} /> Download</button>
-            </div>}
-            {(entry.viewUrl || entry.downloadUrl) && <div className="dash-actions">
-              {entry.viewUrl && <ContentLink asset className="dash-button" href={entry.viewUrl} target="_blank" rel="noreferrer">View <ArrowUpRight size={15} /></ContentLink>}
-              {entry.downloadUrl && <ContentLink asset className="dash-button" href={entry.downloadUrl} download={entry.downloadName || (isResumePage ? entry.id + '.txt' : true)}><Download size={15} /> Download</ContentLink>}
-            </div>}
-          </article>)}
-        </Carousel>
-      ) : <PageStatus type="soon" description="No certificates have been published yet." />}
-      {isResumePage && showResume && <pre className="dash-resume">{cvContent}</pre>}
     </section>
   );
 }
@@ -142,32 +78,6 @@ export function NetworkSection() {
           {group.id === 'tech-hub' && techLabels.length > 0 && <details className="dash-study"><summary>More technologies</summary><div className="dash-chips">{techLabels.map(label => <span key={label}>{label}</span>)}</div></details>}
         </section>)}
       </div>
-    </section>
-  );
-}
-
-export function ContactSection() {
-  function openDraft(event) {
-    event.preventDefault();
-    window.location.href = contactDraft(profile.email, new FormData(event.currentTarget));
-  }
-
-  return (
-    <section id="contact" className="dash-panel dash-section dash-contact" aria-labelledby="contact-title">
-      <Art name={siteContent.contact.images[0]} className="dash-contact-left" />
-      <div className="dash-contact-content">
-        <h1 id="contact-title">Get in Touch</h1>
-        <p>{siteContent.contact.description}</p>
-        <div className="dash-chips"><span><MapPin size={15} /> {profile.location}</span><span><i />{profile.status.label}</span></div>
-        <a className="dash-email" href={`mailto:${profile.email}`}>{profile.email}</a>
-        <form className="dash-form" onSubmit={openDraft}>
-          <div className="dash-form-pair"><label>Name<input name="name" autoComplete="name" required /></label><label>Email<input name="email" type="email" autoComplete="email" required /></label></div>
-          <label>Subject<input name="subject" required /></label>
-          <label>Message<textarea name="message" rows="3" required /></label>
-          <button className="dash-button dash-primary" type="submit"><Send size={16} /> Open Email Draft</button>
-        </form>
-      </div>
-      <Art name={siteContent.contact.images[1]} className="dash-contact-right" />
     </section>
   );
 }

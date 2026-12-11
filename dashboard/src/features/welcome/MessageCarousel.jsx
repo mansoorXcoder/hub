@@ -64,7 +64,7 @@ export function MessageCarousel({ messages, interval, playing, setPlaying, panel
       onTouchEnd={finishTouch}
       onTouchCancel={() => { gesture.current = null; setTouching(false); }}
       onKeyDown={event => {
-        if (count < 2 || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+        if (count < 2 || event.target.closest('a') || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
         event.preventDefault();
         step(event.key === 'ArrowLeft' ? -1 : 1);
       }}>
@@ -77,7 +77,6 @@ export function MessageCarousel({ messages, interval, playing, setPlaying, panel
               <article className="welcome-slide" key={message.id} role="group" aria-roledescription="slide" aria-label={`${position + 1} of ${count}`} aria-hidden={!active} inert={active ? undefined : ''}>
                 <h2><Icon aria-hidden="true" size={27} />{message.title}</h2>
                 <p>{message.text}</p>
-                {message.note && <p>{message.note}</p>}
                 {message.url && <Link className="welcome-message-link" to={message.url} tabIndex={active ? undefined : -1}>{message.action || 'Explore'}<ArrowUpRight size={15} aria-hidden="true" /></Link>}
               </article>
             );

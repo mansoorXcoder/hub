@@ -3,17 +3,13 @@ export const routes = {
   about: '/pages/about/',
   projects: '/pages/projects/',
   showcase: '/pages/portfolio/',
-  credentials: '/pages/certificates/',
-  resumes: '/pages/resumes/',
+  credentials: '/pages/credentials/',
   connections: '/pages/connections/',
-  contact: '/pages/contact/',
-  animations: '/pages/animations/',
 };
 
 export const pageTitles = {
   home: 'Home', about: 'About Me', projects: 'My Projects', showcase: 'My Portfolio',
-  credentials: 'Certificates', resumes: 'Résumés', connections: 'Connections',
-  contact: 'Get in Touch', animations: 'Animations Studio',
+  credentials: 'Credentials', connections: 'Connections',
 };
 
 export const legacyRoutes = {
@@ -21,18 +17,17 @@ export const legacyRoutes = {
   '/projects': routes.projects,
   '/showcase': routes.showcase,
   '/portfolio': routes.showcase,
-  '/credentials': routes.credentials,
-  '/certificates': routes.credentials,
-  '/resumes': routes.resumes,
+  '/credentials': routes.credentials + '#certificates',
+  '/certificates': routes.credentials + '#certificates',
+  '/pages/certificates': routes.credentials + '#certificates',
+  '/resumes': routes.credentials + '#resumes',
+  '/pages/resumes': routes.credentials + '#resumes',
   '/social': routes.connections + '#social',
   '/pages/social': routes.connections + '#social',
   '/techhub': routes.connections + '#tech-hub',
   '/pages/tech': routes.connections + '#tech-hub',
   '/pages/techhub': routes.connections + '#tech-hub',
   '/connections': routes.connections,
-  '/contact': routes.contact,
-  '/animations': routes.animations,
-  '/demo/animations': routes.animations,
 };
 
 function withoutTrailingSlash(path) {
@@ -52,6 +47,7 @@ export function canonicalLocation({ pathname, search = '', hash = '' }) {
   const [path, section] = target.split('#');
   const targetSearch = oldHashRoute?.[2] ?? search;
   const targetHash = oldHashRoute ? (oldHashRoute[3] ?? '') : hash;
-  const suffix = targetHash || (section ? '#' + section : '');
+  const defaultHash = section ? '#' + section : '';
+  const suffix = path === routes.credentials && section ? defaultHash : targetHash || defaultHash;
   return path + targetSearch + suffix;
 }

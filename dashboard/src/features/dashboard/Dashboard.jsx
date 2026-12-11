@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Flower2, Moon, Settings2, Sparkles, Sun } from 'lucide-react';
+import { Flower2, Moon, Settings2, Sun } from 'lucide-react';
 import { hubLinks, PageLinks } from '../../components/HubNavigation';
 import { AppearanceSettings } from '../../components/AppearanceSettings';
 import { useTheme } from '../../context/ThemeContext';
@@ -10,7 +10,7 @@ import { pageTitles, routes } from '../../config/routes';
 import { assetUrl } from '../../lib/webUrl';
 import './dashboard.css';
 
-const quickLinks = hubLinks.filter(([page]) => ['home', 'about', 'projects', 'connections', 'contact'].includes(page));
+const quickLinks = hubLinks.filter(([page]) => ['home', 'about', 'projects', 'credentials', 'connections'].includes(page));
 
 export function Dashboard({ page, children }) {
   const { mode, toggleMode } = useTheme();
@@ -22,8 +22,10 @@ export function Dashboard({ page, children }) {
 
   useEffect(() => {
     document.title = `${pageTitles[page] || 'Page not found'} · ${profile.name}`;
-    if (previousPath.current !== pathname) (main.current || document.querySelector('[data-home-main]'))?.focus({ preventScroll: true });
+    const pathChanged = previousPath.current !== pathname;
+    if (pathChanged) (main.current || document.querySelector('[data-home-main]'))?.focus({ preventScroll: true });
     previousPath.current = pathname;
+    if (page === 'credentials' && !pathChanged) return;
     const section = hash && document.getElementById(hash.slice(1));
     if (section) section.scrollIntoView({ block: 'start', behavior: 'instant' });
     else window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
@@ -57,15 +59,12 @@ export function Dashboard({ page, children }) {
       <div className="dash-layout">
         <aside className="dash-rail">
           <nav aria-label="Quick access"><PageLinks items={quickLinks} page={page} compact /></nav>
-          <Link className="dash-icon-button" to={routes.animations} title="Animations Studio" aria-label="Animations Studio"><Sparkles size={18} /></Link>
         </aside>
         <main id="dashboard-content" className="dash-main" tabIndex={-1} ref={main}>
           {children}
           <footer className="dash-footer">
             <span>© {new Date().getFullYear()} {profile.name}</span>
             <div>
-              <a href={`${import.meta.env.BASE_URL}${siteContent.links.resources}`}>Resources</a>
-              <a href={`${import.meta.env.BASE_URL}${siteContent.links.classic}`}>Classic Hub</a>
               <button type="button" onClick={() => window.scrollTo({ top: 0 })}>Back to top ↑</button>
             </div>
           </footer>

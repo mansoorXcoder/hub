@@ -7,24 +7,19 @@ import { canonicalLocation, legacyRoutes, routes } from './config/routes';
 import { Dashboard } from './features/dashboard/Dashboard';
 import { AboutSection } from './features/dashboard/ProfileSections';
 import { ProjectsSection } from './features/dashboard/ProjectsSection';
-import { ContactSection, CredentialsSection, NetworkSection, PortfolioSection } from './features/dashboard/Sections';
+import { NetworkSection, PortfolioSection } from './features/dashboard/Sections';
+import { CredentialsPage } from './features/credentials/CredentialsPage';
 
 const WelcomePage = lazy(() => import('./features/welcome/WelcomePage')
   .then(module => ({ default: module.WelcomePage })));
-
-const AnimationDemoPage = lazy(() => import('./features/animations/AnimationDemoPage')
-  .then(module => ({ default: module.AnimationDemoPage })));
 
 const pages = {
   home: <WelcomePage />,
   about: <AboutSection />,
   projects: <ProjectsSection />,
   showcase: <PortfolioSection />,
-  credentials: <CredentialsSection page="certificates" />,
-  resumes: <CredentialsSection page="resumes" />,
+  credentials: <CredentialsPage />,
   connections: <NetworkSection />,
-  contact: <ContactSection />,
-  animations: <AnimationDemoPage />,
 };
 
 function PageLayout() {

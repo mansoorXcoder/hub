@@ -25,11 +25,6 @@ export const siteContent = {
     certificateDescription: 'Education and professional credentials.',
     resumeDescription: 'Professional documents available to view or download.',
   },
-  contact: {
-    description: 'Have a project in mind or want to say hello?',
-    images: ['railway', 'torii'],
-  },
-  links: { resources: 'pages/resources/', classic: 'classic.html' },
   // Set to a bundled import, a site-root path, or an HTTPS image URL.
   background: '',
 };

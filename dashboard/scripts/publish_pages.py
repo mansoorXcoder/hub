@@ -12,7 +12,7 @@ destination = root / 'assets' / 'dashboard'
 
 if not all((dist / page).is_file() for page in ('index.html', '404.html')) or not assets.is_dir():
     raise SystemExit('Run npm run build inside dashboard before copying the output.')
-if not (root / 'classic.html').is_file():
+if not (root / '.nojekyll').is_file() or not (dashboard / 'package.json').is_file():
     raise SystemExit('Run this script from the Personal Hub repository.')
 
 destination.mkdir(parents=True, exist_ok=True)

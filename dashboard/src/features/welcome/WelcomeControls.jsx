@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Image as ImageIcon, Menu, Monitor, Moon, SlidersHorizontal, Sun, X } from 'lucide-react';
 import { PageLinks } from '../../components/HubNavigation';
 import { useTheme } from '../../context/ThemeContext';
-import { siteContent } from '../../data/site';
 import { welcomeImages } from '../../data/welcome';
 import { appearanceDefaults, controlRanges, imageDefaults } from './preferences';
 import { prepareImage } from './uploads';
@@ -185,10 +184,8 @@ export function WelcomeControls({ preferences, update, uploads, apply, onPreview
           <h2 id="welcome-panel-title">{panels[panel][0]}</h2>
           <button className="welcome-circle" type="button" onClick={() => close()} aria-label="Close panel"><X size={17} /></button>
         </div>
-        {panel === 'menu' && <nav className="welcome-menu" aria-label="Pages and resources">
-          <div className="welcome-mobile-pages"><PageLinks page="home" onNavigate={() => close(false)} /></div>
-          <a href={`${import.meta.env.BASE_URL}${siteContent.links.resources}`}>Resources</a>
-          <a href={`${import.meta.env.BASE_URL}${siteContent.links.classic}`}>Classic Hub</a>
+        {panel === 'menu' && <nav className="welcome-menu" aria-label="Pages">
+          <PageLinks page="home" onNavigate={() => close(false)} />
         </nav>}
         {panel === 'theme' && <ThemeControls />}
         {panel === 'images' && <WallpaperControls preferences={preferences} uploads={uploads} apply={apply} onPreview={onPreview} onApply={() => close()} />}

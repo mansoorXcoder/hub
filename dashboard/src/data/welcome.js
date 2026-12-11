@@ -21,16 +21,15 @@ export const welcomeImages = {
 };
 
 export const welcomeMessages = [
-  { id: 'welcome', title: 'Welcome', text: 'A small space that brings together my work, learning and interests.', note: 'Explore my projects, portfolio, and the things I’m learning along the way.', icon: 'sparkles' },
+  { id: 'welcome', title: 'Welcome', text: 'A small space that brings together my work, learning and interests.', icon: 'sparkles' },
   { id: 'about', title: 'About Me', text: 'Get to know my background, interests and learning journey.', icon: 'user', url: routes.about, action: 'About Me' },
   { id: 'projects', title: 'Projects', text: 'Explore the things I build and experiment with.', icon: 'projects', url: routes.projects, action: 'Browse Projects' },
   { id: 'portfolio', title: 'Portfolio', text: 'Discover my skills and the work that helped me develop them.', icon: 'portfolio', url: routes.showcase, action: 'View Portfolio' },
-  { id: 'credentials', title: 'Certificates & Résumés', text: 'Explore my achievements and professional documents.', icon: 'award', url: routes.credentials, action: 'View Credentials' },
+  { id: 'credentials', title: 'Credentials', text: 'Explore my achievements and professional documents.', icon: 'award', url: routes.credentials, action: 'View Credentials' },
   { id: 'connections', title: 'Digital Connections', text: 'Find my social, gaming and developer profiles.', icon: 'connections', url: routes.connections, action: 'Find Me Online' },
   { id: 'thanks', title: 'Thank You', text: 'Thank you for taking the time to visit my digital space.', icon: 'heart' },
 ];
 
 export const welcomeContent = {
   signature: '', // Leave blank to use the profile’s short name.
-  dockAccounts: ['github', 'linkedin', 'instagram', 'leetcode'],
 };

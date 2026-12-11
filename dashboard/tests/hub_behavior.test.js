@@ -1,6 +1,5 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { contactDraft } from '../src/features/dashboard/contactDraft.js';
 import { webUrl } from '../src/lib/webUrl.js';
 import { createProjectStore } from '../src/features/projects/projectStore.js';
 
@@ -38,11 +37,9 @@ test('permanent paths are distinct and existing links preserve queries and ancho
   assert.equal(new Set(Object.values(routes)).size, Object.keys(routes).length);
   assert.equal(routes.projects, '/pages/projects/');
   assert.equal(routes.connections, '/pages/connections/');
-  assert.equal(routes.resumes, '/pages/resumes/');
   assert.equal(canonicalLocation({ pathname: '/pages/projects', search: '?from=share' }), '/pages/projects/?from=share');
   assert.equal(canonicalLocation({ pathname: '/pages/social/' }), '/pages/connections/#social');
   assert.equal(canonicalLocation({ pathname: '/', hash: '#/techhub?from=share' }), '/pages/connections/?from=share#tech-hub');
-  assert.equal(canonicalLocation({ pathname: '/demo/animations', hash: '#controls' }), '/pages/animations/#controls');
   assert.equal(canonicalLocation({ pathname: '/unknown' }), null);
   assert.equal(canonicalLocation({ pathname: '/', hash: '#//example.com' }), '/#//example.com');
 });
@@ -55,13 +52,22 @@ test('asset URLs accept bundled assets and reject unsafe paths', () => {
   }
 });
 
-test('contact draft preserves punctuation and message lines', () => {
-  const fields = new URLSearchParams({ name: 'A & B', email: 'a@example.com', subject: 'Hello +', message: 'One\nTwo' });
-  const draft = new URL(contactDraft('owner@example.com', fields));
-  assert.equal(draft.protocol, 'mailto:');
-  assert.equal(draft.pathname, 'owner@example.com');
-  assert.equal(draft.searchParams.get('subject'), 'Hello +');
-  assert.equal(draft.searchParams.get('body'), 'One\nTwo\r\n\r\nFrom: A & B <a@example.com>');
+test('retired pages have no active routes or legacy aliases', () => {
+  for (const pathname of ['/pages/animations/', '/animations/', '/demo/animations', '/pages/contact/', '/contact/', '/pages/resources/', '/classic.html']) {
+    assert.equal(canonicalLocation({ pathname }), null, pathname);
+  }
+});
+
+test('credentials aliases select the correct tab and preserve queries', () => {
+  assert.equal(routes.credentials, '/pages/credentials/');
+  for (const pathname of ['/certificates/', '/pages/certificates/', '/credentials/']) {
+    assert.equal(canonicalLocation({ pathname, search: '?from=share' }), '/pages/credentials/?from=share#certificates');
+  }
+  for (const pathname of ['/resumes/', '/pages/resumes/']) {
+    assert.equal(canonicalLocation({ pathname, search: '?from=share', hash: '#old-section' }), '/pages/credentials/?from=share#resumes');
+  }
+  assert.equal(canonicalLocation({ pathname: '/', hash: '#/resumes?from=share' }), '/pages/credentials/?from=share#resumes');
+  assert.equal(canonicalLocation({ pathname: '/pages/credentials/', hash: '#resumes' }), '/pages/credentials/#resumes');
 });
 
 test('welcome preferences preserve valid values and sanitize stored selections', async () => {

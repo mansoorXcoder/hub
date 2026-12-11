@@ -1,13 +1,12 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { BriefcaseBusiness, FileText, GraduationCap, Home, LayoutGrid, Mail, Share2, Sparkles, UserRound } from 'lucide-react';
+import { BriefcaseBusiness, GraduationCap, Home, LayoutGrid, Share2, UserRound } from 'lucide-react';
 import { routes } from '../config/routes';
 
 export const hubLinks = [
   ['home', 'Home', Home], ['about', 'About', UserRound], ['projects', 'Projects', LayoutGrid],
-  ['showcase', 'Portfolio', BriefcaseBusiness], ['credentials', 'Certificates', GraduationCap],
-  ['resumes', 'Résumés', FileText], ['connections', 'Connections', Share2],
-  ['animations', 'Animations', Sparkles], ['contact', 'Contact', Mail],
+  ['showcase', 'Portfolio', BriefcaseBusiness], ['credentials', 'Credentials', GraduationCap],
+  ['connections', 'Connections', Share2],
 ];
 
 export function PageLinks({ items = hubLinks, page, compact = false, homeIcon = false, onNavigate }) {

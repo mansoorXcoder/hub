@@ -1,18 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import { PlatformIcon } from '../../components/PlatformIcon';
 import { profileConfig } from '../../data/profile';
-import { getActiveSocials } from '../../data/social';
 import { welcomeContent, welcomeImages, welcomeMessages } from '../../data/welcome';
-import { webUrl } from '../../lib/webUrl';
 import { MessageCarousel } from './MessageCarousel';
 import { WelcomeControls } from './WelcomeControls';
 import { imageDefaults, normalizePreferences, preferenceKey, readWelcomePreferences } from './preferences';
 import { loadImage, saveImages } from './uploads';
 import { useObjectUrl } from './useObjectUrl';
 import './welcome.css';
-
-const accounts = getActiveSocials()
-  .filter(account => welcomeContent.dockAccounts.includes(account.id) && webUrl(account.profileUrl));
 
 function activeImage(kind, id, customUrl) {
   const images = welcomeImages[kind];
@@ -92,11 +86,6 @@ export function WelcomePage() {
           </div>
           <MessageCarousel messages={welcomeMessages} interval={preferences.interval} playing={preferences.autoPlay} setPlaying={autoPlay => update({ autoPlay })} panelOpen={panelOpen} />
         </div>
-        {accounts.length > 0 && <nav className="welcome-dock welcome-glass" aria-label="Social profiles">
-          {accounts.map(account => <a key={account.id} href={webUrl(account.profileUrl)} target="_blank" rel="noopener noreferrer" title={account.platform} aria-label={account.platform}>
-            <PlatformIcon name={account.id} className="welcome-dock-icon" color="currentColor" />
-          </a>)}
-        </nav>}
       </main>
     </div>
   );

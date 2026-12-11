@@ -3,7 +3,6 @@
 Pathan Mansoor Ali Khan's personal portfolio and digital workspace.
 
 The anime dashboard is published at the [GitHub Pages site](https://mansoorxcoder.github.io/hub/).
-The original searchable pages remain available through [Classic Hub](classic.html).
 See [MEMORY_MAP.md](MEMORY_MAP.md) for the source and content map.
 
 ## Build and preview
@@ -15,11 +14,9 @@ See [MEMORY_MAP.md](MEMORY_MAP.md) for the source and content map.
 
 ## Site structure
 
-Home is served from the repository root. The main dashboard pages use permanent
-URLs under /hub/pages/, including About, Projects, Portfolio, Certificates,
-Resumes, Connections, Animations and Contact. Old hash links and standalone
-Social and Tech Hub URLs open the corresponding Connections categories.
+Home is served from the repository root. About, Projects, Portfolio, Credentials,
+and Connections have permanent URLs under /hub/pages/. Old certificate and
+résumé links open the corresponding Credentials tab. Old Social and Tech Hub
+links open the corresponding Connections category.
 
-The original searchable pages are available through Classic Hub. The original
-Resources page keeps its existing URL. For customization, see
-[the dashboard guide](dashboard/README.md).
+For customization, see [the dashboard guide](dashboard/README.md).
