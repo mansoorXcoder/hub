@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { profileConfig } from '../../data/profile';
 import { welcomeContent, welcomeImages, welcomeMessages } from '../../data/welcome';
 import { MessageCarousel } from './MessageCarousel';
@@ -6,6 +6,7 @@ import { WelcomeControls } from './WelcomeControls';
 import { imageDefaults, normalizePreferences, preferenceKey, readWelcomePreferences } from './preferences';
 import { loadImage, saveImages } from './uploads';
 import { useObjectUrl } from './useObjectUrl';
+import { useWallpaperDepth } from './useWallpaperDepth';
 import './welcome.css';
 
 function activeImage(kind, id, customUrl) {
@@ -14,10 +15,17 @@ function activeImage(kind, id, customUrl) {
   return images.find(image => image.id === id) || images.find(image => image.id === imageDefaults[kind]);
 }
 
-function ImageLayer({ image, fallback, ...props }) {
+function ImageLayer({ image, fallback, wallpaper = false, ...props }) {
   const [failed, setFailed] = useState(null);
-  return <img {...props} alt={image.alt || ''} src={failed === image.src ? fallback.src : image.src}
-    onError={() => setFailed(image.src)} />;
+  const useFallback = failed === image.src;
+  const source = useFallback ? fallback : image;
+  const img = <img alt={image.alt || ''} {...props} src={source.src} onError={() => setFailed(image.src)} />;
+  if (!wallpaper) return img;
+
+  return <picture>
+    {!useFallback && source.mobileSrc && <source media="(max-width: 640px)" srcSet={source.mobileSrc} />}
+    {img}
+  </picture>;
 }
 
 export function WelcomePage() {
@@ -25,6 +33,9 @@ export function WelcomePage() {
   const [uploads, setUploads] = useState({});
   const [preview, setPreview] = useState(null);
   const [panelOpen, setPanelOpen] = useState(false);
+  const surface = useRef(null);
+  const scenery = useRef(null);
+  useWallpaperDepth(surface, scenery, preferences.animations && !panelOpen);
   const wallpaperUrl = useObjectUrl(preview?.wallpaper.blob || uploads.wallpaper);
   const portraitUrl = useObjectUrl(preview?.portrait.blob || uploads.portrait);
 
@@ -65,17 +76,16 @@ export function WelcomePage() {
   const portrait = activeImage('portrait', preview?.portrait.id || preferences.portrait, portraitUrl);
 
   return (
-    <div className="hub-welcome" data-motion={preferences.animations ? 'on' : 'off'} style={{
+    <div className="hub-welcome" ref={surface} data-motion={preferences.animations ? 'on' : 'off'} style={{
       '--welcome-opacity': preferences.opacity + '%',
       '--welcome-blur': preferences.blur + 'px',
       '--welcome-brightness': preferences.brightness / 100,
       '--welcome-accent': preferences.accent,
       '--welcome-glow': preferences.glow + '%',
     }}>
-      <picture className="welcome-wallpaper">
-        {wallpaper.mobileSrc && <source media="(max-width: 640px)" srcSet={wallpaper.mobileSrc} />}
-        <ImageLayer image={wallpaper} fallback={welcomeImages.wallpaper[0]} fetchPriority="high" />
-      </picture>
+      <div className="welcome-wallpaper" ref={scenery}>
+        <ImageLayer image={wallpaper} fallback={welcomeImages.wallpaper[0]} wallpaper alt="" fetchPriority="high" />
+      </div>
       <a className="welcome-skip" href="#welcome-main">Skip to content</a>
       <WelcomeControls preferences={preferences} update={update} uploads={uploads} apply={apply} onPreview={setPreview} onPanelOpen={setPanelOpen} />
       <main id="welcome-main" className="welcome-main" tabIndex={-1} data-home-main>

@@ -1,12 +1,12 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import React, { useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Flower2, Moon, Settings2, Sun } from 'lucide-react';
 import { hubLinks, PageLinks } from '../../components/HubNavigation';
 import { AppearanceSettings } from '../../components/AppearanceSettings';
 import { useTheme } from '../../context/ThemeContext';
 import { profileConfig as profile } from '../../data/profile';
 import { siteContent } from '../../data/site';
-import { pageTitles, routes } from '../../config/routes';
+import { routes } from '../../config/routes';
 import { assetUrl } from '../../lib/webUrl';
 import './dashboard.css';
 
@@ -14,24 +14,9 @@ const quickLinks = hubLinks.filter(([page]) => ['home', 'about', 'projects', 'cr
 
 export function Dashboard({ page, children }) {
   const { mode, toggleMode } = useTheme();
-  const { pathname, hash } = useLocation();
   const [appearanceOpen, setAppearanceOpen] = useState(false);
   const main = useRef(null);
-  const previousPath = useRef(pathname);
   const background = assetUrl(siteContent.background, true);
-
-  useEffect(() => {
-    document.title = `${pageTitles[page] || 'Page not found'} · ${profile.name}`;
-    const pathChanged = previousPath.current !== pathname;
-    if (pathChanged) (main.current || document.querySelector('[data-home-main]'))?.focus({ preventScroll: true });
-    previousPath.current = pathname;
-    if (page === 'credentials' && !pathChanged) return;
-    const section = hash && document.getElementById(hash.slice(1));
-    if (section) section.scrollIntoView({ block: 'start', behavior: 'instant' });
-    else window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-  }, [page, pathname, hash]);
-
-  if (page === 'home') return children;
 
   return (
     <div className="anime-dashboard" style={background ? { '--dash-wallpaper': `url(${JSON.stringify(background)})` } : undefined}>

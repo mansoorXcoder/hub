@@ -1,8 +1,7 @@
 """
 Personal Digital Hub - Python Data Validator Script
 
-Validates the content management files (profile, social, navigation, hubCards, themes)
-to ensure:
+Validates the social, profile, and theme configuration to ensure:
 1. All required fields exist for each account.
 2. URLs and protocols are valid.
 3. No duplicate IDs exist across data registries.

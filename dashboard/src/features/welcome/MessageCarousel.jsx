@@ -83,14 +83,14 @@ export function MessageCarousel({ messages, interval, playing, setPlaying, panel
           })}
         </div>
       </div>
-      {count > 1 && <>
+      {count > 1 && <div className="welcome-carousel-controls">
         <button type="button" className="welcome-circle welcome-message-prev" onClick={() => step(-1)} aria-label="Previous message"><ChevronLeft size={22} /></button>
-        <button type="button" className="welcome-circle welcome-message-next" onClick={() => step(1)} aria-label="Next message"><ChevronRight size={22} /></button>
         <div className="welcome-pagination">
           {messages.map((message, position) => <button type="button" key={message.id} aria-label={`Show ${message.title}`} aria-current={index === position ? 'true' : undefined} onClick={() => setIndex(position)} />)}
           <button type="button" className="welcome-play" disabled={reducedMotion} onClick={() => setPlaying(!playing)} aria-label={playing ? 'Pause message rotation' : 'Play message rotation'}>{playing ? <Pause size={14} /> : <Play size={14} />}</button>
         </div>
-      </>}
+        <button type="button" className="welcome-circle welcome-message-next" onClick={() => step(1)} aria-label="Next message"><ChevronRight size={22} /></button>
+      </div>}
     </section>
   );
 }

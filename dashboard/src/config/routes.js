@@ -35,10 +35,11 @@ function withoutTrailingSlash(path) {
 }
 
 export function canonicalLocation({ pathname, search = '', hash = '' }) {
-  const oldHashRoute = pathname === '/' && hash.startsWith('#/') && !hash.startsWith('#//')
+  const directoryPath = pathname.replace(/\/index\.html$/, '/');
+  const oldHashRoute = directoryPath === '/' && hash.startsWith('#/') && !hash.startsWith('#//')
     ? hash.slice(1).match(/^([^?#]*)(\?[^#]*)?(#.*)?$/)
     : null;
-  const incomingPath = withoutTrailingSlash(oldHashRoute?.[1] ?? pathname);
+  const incomingPath = withoutTrailingSlash(oldHashRoute?.[1] ?? directoryPath);
   const target = Object.hasOwn(legacyRoutes, incomingPath)
     ? legacyRoutes[incomingPath]
     : Object.values(routes).find(route => withoutTrailingSlash(route) === incomingPath);

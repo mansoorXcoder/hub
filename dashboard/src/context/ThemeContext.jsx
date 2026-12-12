@@ -8,7 +8,7 @@ export function ThemeProvider({ children }) {
   const [palette, setPalette] = useState(() => {
     try {
       const saved = localStorage.getItem('hub_theme_palette');
-      return saved && THEME_PALETTES[saved] ? saved : DEFAULT_PALETTE;
+      return Object.hasOwn(THEME_PALETTES, saved) ? saved : DEFAULT_PALETTE;
     } catch {
       return DEFAULT_PALETTE;
     }
@@ -77,7 +77,7 @@ export function ThemeProvider({ children }) {
   };
 
   const selectPalette = (newPalette) => {
-    if (THEME_PALETTES[newPalette]) {
+    if (Object.hasOwn(THEME_PALETTES, newPalette)) {
       setPalette(newPalette);
     }
   };

@@ -87,3 +87,10 @@ test('system theme follows the device while explicit themes override it', async 
   assert.equal(resolveThemeMode('dark', false), 'dark');
   assert.equal(resolveThemeMode('light', true), 'light');
 });
+
+test('explicit Pages index URLs resolve like their directory URLs', () => {
+  assert.equal(canonicalLocation({ pathname: '/pages/about/index.html', search: '?source=bookmark' }), '/pages/about/?source=bookmark');
+  assert.equal(canonicalLocation({ pathname: '/pages/resumes/index.html' }), '/pages/credentials/#resumes');
+  assert.equal(canonicalLocation({ pathname: '/index.html', hash: '#/social' }), '/pages/connections/#social');
+  assert.equal(canonicalLocation({ pathname: '/pages/unknown/index.html' }), null);
+});

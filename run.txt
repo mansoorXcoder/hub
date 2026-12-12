@@ -5,11 +5,18 @@ From the repository root:
   npm ci
   npm run dev
 
-Test and refresh the GitHub Pages root files:
-  node --test tests/hub_behavior.test.js
+Verify and preview the production build:
+  npm run verify:js
+  python -m pip install -r requirements.txt
+  python -m pytest -q
+  python scripts/validate_hub_data.py
+  npm audit
   npm run build
+  npm run preview
+
+Open the production preview at /hub/.
+To refresh the repository root for GitHub Pages:
   python scripts/publish_pages.py
 
-For a full local preview from the repository root, use a static server that
-mounts this directory at /hub/. Vite's default development server previews
-the React dashboard independently.
+GitHub Pages serves the root from the publishing branch. Push or deploy only
+with the owner's approval.

@@ -13,8 +13,8 @@ def test_profile_file_exists():
 
 def test_navigation_file_exists():
     root = Path(__file__).resolve().parent.parent
-    nav_file = root / "src" / "data" / "navigation.js"
-    assert nav_file.exists(), "src/data/navigation.js must exist"
+    nav_file = root / "src" / "components" / "HubNavigation.jsx"
+    assert nav_file.exists(), "src/components/HubNavigation.jsx must exist"
 
 def test_social_accounts_syntax_and_uniqueness():
     root = Path(__file__).resolve().parent.parent
