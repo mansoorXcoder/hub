@@ -12,7 +12,7 @@ const AboutPage = lazy(() => import('./features/dashboard/ProfileSections').then
 const ProjectsPage = lazy(() => import('./features/dashboard/ProjectsSection').then(({ ProjectsSection }) => ({ default: ProjectsSection })));
 const PortfolioPage = lazy(() => import('./features/dashboard/Sections').then(({ PortfolioSection }) => ({ default: PortfolioSection })));
 const CredentialsPage = lazy(() => import('./features/credentials/CredentialsPage').then(({ CredentialsPage }) => ({ default: CredentialsPage })));
-const ConnectionsPage = lazy(() => import('./features/dashboard/Sections').then(({ NetworkSection }) => ({ default: NetworkSection })));
+const ConnectionsPage = lazy(() => import('./features/connections/Connections'));
 
 const pages = {
   home: <WelcomePage />,

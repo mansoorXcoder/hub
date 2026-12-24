@@ -27,6 +27,7 @@ export const siteContent = owner.Pages ?? {
     internships: [],
   },
   connections: {
+    japaneseName: 'マンスール',
     image: 'connections',
     groups: { social: 'Social Media', gaming: 'Gaming', tech: 'Tech Hub' },
   },

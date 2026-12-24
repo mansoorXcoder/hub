@@ -1,4 +1,4 @@
-import{c as r,j as t}from"./main-jYJ07nFG.js";import{g as n}from"./social-S1dMoW0a.js";import{P as o}from"./PlatformIcon-DBjVw_pU.js";/**
+import{c as r,j as t}from"./main-BZcLKIcc.js";import{g as n}from"./social-Cn-UkaGo.js";import{P as o}from"./PlatformIcon-xGEkA93H.js";/**
  * @license lucide-react v1.66.0 - ISC
  *
  * This source code is licensed under the ISC license.

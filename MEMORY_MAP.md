@@ -18,7 +18,7 @@ Development omits the production prefix `/hub`.
 | /hub/pages/projects/ | dashboard/ProjectsSection.jsx | projects.js, site.js |
 | /hub/pages/portfolio/ | dashboard/Sections.jsx → PortfolioSection | site.js, showcase.js, projects.js |
 | /hub/pages/credentials/ | credentials/CredentialsPage.jsx | credentials.js, site.js |
-| /hub/pages/connections/ | dashboard/Sections.jsx → NetworkSection | social.js, techhub.js |
+| /hub/pages/connections/ | connections/Connections.jsx | connections.js, social.js, techhub.js, site.js |
 
 Older path and hash URLs resolve to the six main pages. Credentials supports
 `#certificates` and `#resumes`. Connections keeps `#social`, `#gaming`
@@ -77,3 +77,21 @@ is src/assets/profile/mansoor.png. Use one editor session at a time.
 Hosted mode uses scripts/hosted.js and a separate persistent SQLite store.
 src/boot.js fetches only published content before loading React. src/data/owner.js
 merges those sections over the local snapshot. See README for setup and rotation.
+
+## Connections layout
+
+- `src/data/connections.js` derives both docks and the card from active accounts
+  and curated bookmarks. Fields include id, platform/title, username/uid,
+  profileUrl/url, group/category, displayOrder, visible, active and optional
+  logo URL. Missing links, hidden entries and duplicates are omitted.
+- `src/features/connections/Connections.jsx` uses one selected group/index,
+  native select, a looping vertical app list and a Kolkata clock. Legacy hashes
+  select the relevant category. The artwork caption comes from
+  `siteContent.connections.japaneseName`. The greeting is plain text on glass.
+- `Images.jsx` previews independent artwork and wallpaper choices. Local storage
+  key `hub_connections_v1` holds IDs, position and scale. IndexedDB
+  `hub_welcome_images/images` uses connections-wallpaper and connections-artwork.
+  Reset then Apply restores defaults while keeping the last upload available.
+- `connections.css` scopes the layout to Connections. The default transparent
+  character is `src/assets/illustrations/leaf.png`. Add branded mark files
+  to `src/assets/icons/connections/` using the platform id as filename.

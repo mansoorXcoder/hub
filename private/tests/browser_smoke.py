@@ -115,13 +115,66 @@ def catalogs():
     button('Next project').click()
     page.wait_for_function("document.querySelector('.dash-carousel-track').scrollLeft > 0")
     visit('connections')
-    links = page.locator('.dash-account a').evaluate_all('links => links.map(a => a.href)')
+    links = page.locator('.cx-side div:first-child a').evaluate_all('links => links.map(a => a.href)')
     assert len(set(links)) == len(links) >= 7
-    button('Gaming').click()
-    expect(page.locator('.dash-account')).to_have_count(1)
-    button('All').click()
-    page.get_by_placeholder('Search connections').fill('github')
-    expect(page.locator('.dash-account')).to_have_count(1)
+    select = page.locator('.cx-select select')
+    active = page.locator('.cx-card a[aria-hidden=false]')
+    categories = select.locator('option').all_text_contents()
+    assert set(categories) == {'Social', 'Developer', 'Learning', 'Gaming', 'Tools', 'Communities'}
+    for name in categories:
+        select.select_option(name)
+        for icon in page.locator('.cx-bottom button').all():
+            icon.click()
+            expect(icon).to_have_attribute('aria-pressed', 'true')
+            expect(active.locator('strong')).to_have_text(icon.get_attribute('title'))
+            assert active.evaluate('a => a.href') in links
+    select.select_option('Gaming')
+    expect(page.locator('.cx-bottom button')).to_have_count(1)
+    expect(active).to_contain_text('Free Fire')
+    select.select_option('Social')
+    page.locator('.cx-bottom button[title=Instagram]').click()
+    expect(active).to_have_attribute('href', links[2])
+    page.mouse.move(0,0)
+    page.locator('.cx-bottom button[title=Instagram]').blur()
+    expect(active).to_contain_text('Snapchat', timeout=6000)
+    side = page.locator('.cx-side')
+    side.hover()
+    page.wait_for_timeout(150)
+    before = side.evaluate('e=>e.scrollTop')
+    page.wait_for_timeout(300)
+    assert before == side.evaluate('e=>e.scrollTop')
+    page.mouse.move(0,0)
+    page.wait_for_timeout(300)
+    assert before != side.evaluate('e=>e.scrollTop')
+    assert page.locator('.cx-pane time').evaluate('''e=>e.innerText.startsWith(new Intl.DateTimeFormat('en-IN',
+      {timeZone:'Asia/Kolkata',hourCycle:'h23',hour:'2-digit',minute:'2-digit'}).format(new Date(e.dateTime)))''')
+    page.emulate_media(reduced_motion='reduce')
+    expect(page.locator('.cx')).to_have_attribute('data-motion','false')
+    button('Artwork').click()
+    artwork = page.locator('.cx-art img')
+    original = artwork.get_attribute('src')
+    page.get_by_label('artwork preset').select_option('coastal-portrait')
+    assert artwork.get_attribute('src') != original
+    button('Cancel').click()
+    expect(artwork).to_have_attribute('src', original)
+    for kind in ['Wallpaper','Artwork']:
+        button(kind).click()
+        page.locator('dialog input[type=file]').set_input_files(upload)
+        if kind=='Artwork':
+            page.get_by_label('Scale').fill('110')
+        button('Apply').click()
+        expect(page.locator('dialog')).not_to_be_visible()
+    page.reload()
+    for selector in ['.cx-wall','.cx-art img']:
+        page.wait_for_selector(selector+'[src^="blob:"]')
+    assert '1.1' in page.locator('.cx-art img').get_attribute('style')
+    for kind in ['Wallpaper','Artwork']:
+        button(kind).click()
+        button('Reset').click()
+        button('Apply').click()
+        expect(page.locator('dialog')).not_to_be_visible()
+    expect(page.locator('.cx img[src^="blob:"]')).to_have_count(0)
+    page.emulate_media(reduced_motion='no-preference')
     print('Project layouts, filters, browser storage and connections passed')
 
 
