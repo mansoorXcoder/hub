@@ -1,0 +1,17 @@
+PATHAN MANSOOR ALI KHAN
+AI & Data Science
+
+EDUCATION
+B.Tech in AI & Data Science, 2022–2026
+Usha Rama College of Engineering and Technology
+
+SKILLS
+Python, JavaScript, Java, C, machine learning, NLP, prompt engineering
+
+INDEPENDENT WORK
+Built Prompt Engineering Lab, a live workspace for testing and refining structured prompts.
+Prompt Engineering Lab: https://lab-8xa.pages.dev/
+
+CONTACT
+GitHub: https://github.com/mansoorXcoder
+LinkedIn: https://linkedin.com/in/pathan-mansur-953498372/

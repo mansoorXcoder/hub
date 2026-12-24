@@ -1,0 +1,17 @@
+PATHAN MANSOOR ALI KHAN
+Web Development
+
+EDUCATION
+B.Tech in AI & Data Science, 2022–2026
+Usha Rama College of Engineering and Technology
+
+SKILLS
+HTML, CSS, JavaScript, React, Tailwind CSS, Git
+
+INDEPENDENT WORK
+Published Prompt Engineering Lab on Cloudflare Pages. Contributed to Folio Reader, an offline Android reading app.
+Prompt Engineering Lab: https://lab-8xa.pages.dev/
+
+CONTACT
+GitHub: https://github.com/mansoorXcoder
+LinkedIn: https://linkedin.com/in/pathan-mansur-953498372/
