@@ -14,7 +14,7 @@ const categoryOf = project => projectCategories.includes(project.category) ? pro
 
 function ProjectCollection({ view, resetKey, children }) {
   if (view === 'Carousel') {
-    return <Carousel label="Projects" itemLabel="project" resetKey={resetKey}>{children}</Carousel>;
+    return <Carousel autoScroll label="Projects" itemLabel="project" resetKey={resetKey}>{children}</Carousel>;
   }
   return <div className="dash-projects" data-view={view}>{children}</div>;
 }
@@ -23,7 +23,7 @@ export function ProjectsSection() {
   const [customProjects] = useState(localProjects.read);
   const [filter, setFilter] = useState('All');
   const [query, setQuery] = useState('');
-  const [view, setView] = useState('Grid');
+  const [view, setView] = useState('Carousel');
   const visible = [...customProjects, ...initialProjects].filter(project =>
     (filter === 'All' || filter === categoryOf(project)) &&
     matches(query, project.name, project.description, project.details, project.tech, project.status, project.category, project.type));

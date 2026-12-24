@@ -7,6 +7,8 @@ import { useTheme } from '../../context/ThemeContext';
 import { profileConfig as profile } from '../../data/profile';
 import { siteContent } from '../../data/site';
 import { routes } from '../../config/routes';
+import { DashboardContext } from '../../context/DashboardContext';
+import { useMotion } from '../../lib/useMotion';
 import { useAppearance } from '../welcome/useAppearance';
 import { assetUrl } from '../../lib/webUrl';
 import './dashboard.css';
@@ -16,6 +18,8 @@ export function Dashboard({ page, children }) {
   const [appearanceOpen, setAppearanceOpen] = useState(false);
   const main = useRef(null);
   const { wallpaper, preferences, style } = useAppearance();
+  const [imageTool, setImageTool] = useState('');
+  const { motion, visible } = useMotion(preferences.animations);
   const background = assetUrl(siteContent.background, true) || wallpaper.src;
 
   return (
@@ -44,7 +48,9 @@ export function Dashboard({ page, children }) {
       </header>
       <div className="dash-layout">
         <main id="dashboard-content" className="dash-main" tabIndex={-1} ref={main}>
-          {children}
+          <DashboardContext.Provider value={{ motion: motion && visible && !appearanceOpen, imageTool, setImageTool }}>
+            {children}
+          </DashboardContext.Provider>
           <footer className="dash-footer">
             <span>© {new Date().getFullYear()} {profile.name}</span>
             <div>
@@ -53,7 +59,16 @@ export function Dashboard({ page, children }) {
           </footer>
         </main>
       </div>
-      <AppearanceSettings isOpen={appearanceOpen} onClose={() => setAppearanceOpen(false)} />
+      <AppearanceSettings isOpen={appearanceOpen} onClose={() => setAppearanceOpen(false)}>
+        {page === 'connections' && <div className="dash-actions" role="group" aria-label="Connections images">
+          {['Wallpaper', 'Artwork'].map(label => (
+            <button type="button" className="dash-button" key={label} onClick={() => {
+              setAppearanceOpen(false);
+              setImageTool(label.toLowerCase());
+            }}>{label}</button>
+          ))}
+        </div>}
+      </AppearanceSettings>
     </div>
   );
 }

@@ -4,6 +4,7 @@ import { introductions } from '../../data/introductions';
 import { welcomeContent, welcomeImages, welcomeMessages } from '../../data/welcome';
 import { MessageCarousel } from './MessageCarousel';
 import { WelcomeControls } from './WelcomeControls';
+import { useMotion } from '../../lib/useMotion';
 import { useAppearance } from './useAppearance';
 import { useWallpaperDepth } from './useWallpaperDepth';
 import './welcome.css';
@@ -19,23 +20,6 @@ function ImageLayer({ image, fallback, wallpaper = false, ...props }) {
     {!useFallback && source.mobileSrc && <source media="(max-width: 640px)" srcSet={source.mobileSrc} />}
     {img}
   </picture>;
-}
-
-function useMotion(enabled) {
-  const [reduced, setReduced] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
-  const [visible, setVisible] = useState(() => !document.hidden);
-  useEffect(() => {
-    const media = matchMedia('(prefers-reduced-motion: reduce)');
-    const motion = () => setReduced(media.matches);
-    const visibility = () => setVisible(!document.hidden);
-    media.addEventListener('change', motion);
-    document.addEventListener('visibilitychange', visibility);
-    return () => {
-      media.removeEventListener('change', motion);
-      document.removeEventListener('visibilitychange', visibility);
-    };
-  }, []);
-  return { motion: enabled && !reduced, visible };
 }
 
 function VideoWallpaper({ src, visible }) {

@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { DashboardContext } from '../../context/DashboardContext';
 import { loadImage, saveImages, prepareImage } from '../welcome/uploads';
 import { useObjectUrl } from '../welcome/useObjectUrl';
 import { welcomeImages } from '../../data/welcome';
@@ -34,7 +35,7 @@ export function Images() {
     return settings;
   });
   const [draft, setDraft] = useState(saved);
-  const [kind, setKind] = useState('');
+  const { imageTool: kind, setImageTool: setKind } = React.useContext(DashboardContext);
   const [files, setFiles] = useState({});
   const [upload, setUpload] = useState(null);
   const [error, setError] = useState('');
@@ -52,6 +53,12 @@ export function Images() {
         .catch(() => {});
     }
   }, []);
+
+  useEffect(() => {
+    if (!kind) return;
+    setError('');
+    dialog.current.showModal();
+  }, [kind]);
 
   function source(type, url) {
     if (draft[type] === 'custom' && url) return url;
@@ -101,21 +108,6 @@ export function Images() {
             transform: 'translate(' + draft.x + '%, ' + draft.y + '%) scale(' + draft.scale / 100 + ')',
           }}
         />
-      </div>
-      <div className="cx-tools">
-        {['Wallpaper', 'Artwork'].map((label) => (
-          <button
-            key={label}
-            onClick={() => {
-              setKind(label.toLowerCase());
-              setDraft(saved);
-              setError('');
-              dialog.current.showModal();
-            }}
-          >
-            {label}
-          </button>
-        ))}
       </div>
       <dialog
         ref={dialog}

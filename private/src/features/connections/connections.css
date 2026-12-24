@@ -104,7 +104,7 @@
   object-position: center bottom;
   transform-origin: center bottom;
 }
-.cx-pane :is(time, h2, span[lang], .cx-select, .cx-tools, .cx-card, .cx-bottom) {
+.cx-pane :is(time, h2, span[lang], .cx-select, .cx-card, .cx-bottom) {
   position: absolute;
 }
 .cx-pane time,
@@ -135,7 +135,6 @@
   font-weight: 600;
 }
 .cx-select select,
-.cx-tools button,
 .cx dialog button,
 .cx dialog select {
   background: #102039ba;
@@ -189,12 +188,6 @@
 .cx-bottom button {
   flex: 0 0 68px;
   height: 72px;
-}
-.cx-tools {
-  right: 3%;
-  top: 6%;
-  display: flex;
-  gap: 6px;
 }
 .cx-pane span[lang] {
   writing-mode: vertical-rl;
@@ -301,15 +294,6 @@
   .cx-pane time small {
     font-size: 12px;
   }
-  .cx-tools {
-    top: 18%;
-    right: 4%;
-    flex-direction: column;
-  }
-  .cx-tools button {
-    font-size: 12px;
-    padding: 6px 10px;
-  }
   .cx-select,
   .cx-card {
     left: 3%;
@@ -354,9 +338,6 @@
   }
   .cx dialog {
     bottom: 2vh;
-  }
-  .cx-tools button {
-    min-height: 36px;
   }
 }
 .cx-card .cx-logo {

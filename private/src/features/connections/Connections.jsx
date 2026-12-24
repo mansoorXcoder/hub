@@ -3,6 +3,8 @@ import { useLocation } from 'react-router-dom';
 import { connections, groups } from '../../data/connections';
 import { PlatformIcon } from '../../components/PlatformIcon';
 import { siteContent } from '../../data/site';
+import { usePause } from '../../lib/useMotion';
+import { DashboardContext } from '../../context/DashboardContext';
 import { Images } from './Images';
 import './connections.css';
 
@@ -30,22 +32,6 @@ function Logo({ item }) {
       {item.logo ? <img src={item.logo} alt="" /> : <PlatformIcon name={item.id} />}
     </span>
   );
-}
-
-function usePause() {
-  const [hover, setHover] = useState(false);
-  const [focus, setFocus] = useState(false);
-  return [
-    hover || focus,
-    {
-      onPointerEnter: () => setHover(true),
-      onPointerLeave: () => setHover(false),
-      onPointerDown: () => setHover(true),
-      onPointerCancel: () => setHover(false),
-      onFocus: () => setFocus(true),
-      onBlur: () => setFocus(false),
-    },
-  ];
 }
 
 function AppDock({ motion }) {
@@ -176,27 +162,11 @@ function Accounts({ group, motion }) {
 export default function Connections() {
   const { hash } = useLocation();
   const [group, setGroup] = useState(groups[0]);
-  const [motion, setMotion] = useState(false);
+  const { motion } = React.useContext(DashboardContext);
   useEffect(() => {
     const wanted = { '#gaming': 'Gaming', '#social': 'Social', '#tech-hub': 'Developer' }[hash];
     if (groups.includes(wanted)) setGroup(wanted);
   }, [hash]);
-  useEffect(() => {
-    const media = matchMedia('(prefers-reduced-motion: reduce)');
-    const update = () =>
-      setMotion(
-        !media.matches &&
-          !document.hidden &&
-          !document.querySelector('.anime-dashboard[data-motion="off"]'),
-      );
-    update();
-    media.addEventListener('change', update);
-    document.addEventListener('visibilitychange', update);
-    return () => {
-      media.removeEventListener('change', update);
-      document.removeEventListener('visibilitychange', update);
-    };
-  }, []);
   return (
     <section className="cx" data-motion={motion}>
       <h1 className="sr-only">Connections</h1>

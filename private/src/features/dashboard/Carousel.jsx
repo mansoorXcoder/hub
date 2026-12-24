@@ -1,9 +1,13 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
+import { DashboardContext } from '../../context/DashboardContext';
+import { usePause } from '../../lib/useMotion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
-export function Carousel({ label, itemLabel, resetKey, children }) {
+export function Carousel({ label, itemLabel, resetKey, autoScroll = false, children }) {
   const track = useRef(null);
   const id = useId();
+  const { motion } = React.useContext(DashboardContext);
+  const [paused, events] = usePause();
   const [edges, setEdges] = useState({ previous: false, next: false });
 
   useEffect(() => {
@@ -24,6 +28,20 @@ export function Carousel({ label, itemLabel, resetKey, children }) {
     };
   }, [resetKey]);
 
+  useEffect(() => {
+    if (!autoScroll || !motion || paused) return;
+    const timer = window.setInterval(() => {
+      const element = track.current;
+      if (element.scrollWidth <= element.clientWidth || element.querySelector('details[open]')) return;
+      if (element.scrollLeft + element.clientWidth >= element.scrollWidth - 1) {
+        element.scrollTo({ left: 0 });
+      } else {
+        move(1);
+      }
+    }, 5000);
+    return () => window.clearInterval(timer);
+  }, [autoScroll, motion, paused, resetKey]);
+
   function move(direction) {
     const element = track.current;
     const [first, second] = element.children;
@@ -32,7 +50,7 @@ export function Carousel({ label, itemLabel, resetKey, children }) {
   }
 
   return (
-    <div className="dash-carousel" role="region" aria-label={label}>
+    <div className="dash-carousel" {...(autoScroll ? events : {})} role="region" aria-label={label}>
       <button className="dash-icon-button dash-bordered" type="button" aria-controls={id} aria-label={`Previous ${itemLabel}`} disabled={!edges.previous} onClick={() => move(-1)}><ChevronLeft size={19} /></button>
       <div className="dash-carousel-track" id={id} ref={track} tabIndex={0} aria-label={label}
         onKeyDown={event => {

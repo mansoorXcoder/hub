@@ -27,6 +27,8 @@ def button(label):
 
 
 def routes():
+    # Keep the looping dock stationary while Playwright checks each image.
+    page.emulate_media(reduced_motion='reduce')
     for width in [1366, 768, 360]:
         page.set_viewport_size(dict(width=width, height=850))
         for name in pages:
@@ -51,11 +53,16 @@ def routes():
     page.locator('nav[aria-label="Main navigation"]').get_by_text('About', exact=True).click()
     expect(page.locator('main h1')).to_have_text('About Me')
     assert page.url == base + 'pages/about/'
+    expect(page.locator('.about-facts dt')).to_have_count(4)
+    expect(page.locator('.dash-contacts a')).to_have_count(4)
+    page.get_by_text('Study details', exact=True).click()
+    expect(page.locator('.dash-study dl')).to_be_visible()
     for old, target in [('resumes', 'credentials/#resumes'), ('social', 'connections/#social'),
                         ('pages/tech', 'connections/#tech-hub'), ('showcase', 'portfolio/')]:
         assert page.goto(base + old + '/').ok
         page.wait_for_url(base + 'pages/' + target)
         page.locator('main h1').wait_for()
+    page.emulate_media(reduced_motion='no-preference')
     print('Routes, links, image loading, viewport widths and aliases passed')
 
 
@@ -66,6 +73,8 @@ def appearance():
     expect(page.locator('.welcome-pagination button')).to_have_count(7)
     assert page.locator('.welcome-lines').evaluate('el => el.getAnimations().length === 1')
     slides = page.locator('.welcome-message')
+    box = slides.bounding_box()
+    assert box['width'] <= 420 and box['height'] < 195
     for event, x in [('touchstart', 180), ('touchend', 70)]:
         slides.dispatch_event(event, dict(changedTouches=[dict(identifier=1, clientX=x, clientY=10)]))
     expect(button('Show About Me')).to_have_attribute('aria-current', 'true')
@@ -165,6 +174,12 @@ def video_wallpapers():
 
 def catalogs():
     visit('projects')
+    expect(button('Carousel')).to_have_attribute('aria-pressed', 'true')
+    page.mouse.move(1, 1)
+    page.wait_for_function("document.querySelector('.dash-carousel-track').scrollLeft > 30", timeout=7500)
+    page.wait_for_function("document.querySelector('.dash-carousel-track').scrollLeft < 2", timeout=7500)
+    button('Grid').click()
+    expect(page.locator('.dash-projects')).to_have_attribute('data-view', 'Grid')
     button('List').click()
     page.get_by_placeholder('Search projects').fill('android')
     expect(page.locator('.dash-project')).to_have_count(1)
@@ -182,6 +197,8 @@ def catalogs():
     button('Next project').click()
     page.wait_for_function("document.querySelector('.dash-carousel-track').scrollLeft > 0")
     visit('connections')
+    expect(button('Wallpaper')).to_have_count(0)
+    expect(button('Artwork')).to_have_count(0)
     links = page.locator('.cx-side div:first-child a').evaluate_all('links => links.map(a => a.href)')
     assert len(set(links)) == len(links) >= 7
     select = page.locator('.cx-select select')
@@ -217,6 +234,7 @@ def catalogs():
       {timeZone:'Asia/Kolkata',hourCycle:'h23',hour:'2-digit',minute:'2-digit'}).format(new Date(e.dateTime)))''')
     page.emulate_media(reduced_motion='reduce')
     expect(page.locator('.cx')).to_have_attribute('data-motion','false')
+    button('Appearance settings').click()
     button('Artwork').click()
     artwork = page.locator('.cx-art img')
     original = artwork.get_attribute('src')
@@ -225,6 +243,7 @@ def catalogs():
     button('Cancel').click()
     expect(artwork).to_have_attribute('src', original)
     for kind in ['Wallpaper','Artwork']:
+        button('Appearance settings').click()
         button(kind).click()
         page.locator('dialog input[type=file]').set_input_files(upload)
         if kind=='Artwork':
@@ -236,6 +255,7 @@ def catalogs():
         page.wait_for_selector(selector+'[src^="blob:"]')
     assert '1.1' in page.locator('.cx-art img').get_attribute('style')
     for kind in ['Wallpaper','Artwork']:
+        button('Appearance settings').click()
         button(kind).click()
         button('Reset').click()
         button('Apply').click()
@@ -247,6 +267,9 @@ def catalogs():
 
 def documents():
     visit('portfolio')
+    expect(page.locator('#portfolio img')).to_have_count(1)
+    expect(page.locator('.portfolio-skills li')).to_have_count(4)
+    expect(page.locator('.dash-work-grid a')).to_have_count(4)
     with page.expect_download() as event:
         page.get_by_role('link', name='Résumé', exact=True).click()
     assert event.value.path().read_bytes() == (root / 'assets/resumes/resume.pdf').read_bytes()

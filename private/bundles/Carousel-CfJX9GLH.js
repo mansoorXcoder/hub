@@ -1,0 +1,11 @@
+import{c as b,r as o,R as y,j as r}from"./main-hnpoTA1H.js";import{D as j}from"./DashboardContext-B8FZ4bG3.js";import{a as k}from"./useMotion-kU4qcwT6.js";/**
+ * @license lucide-react v1.66.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const p={name:"chevron-left",size:24,node:[["path",{d:"m15 18-6-6 6-6",key:"1wnfg3"}]]};p.node;const C=b(p);/**
+ * @license lucide-react v1.66.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const x={name:"chevron-right",size:24,node:[["path",{d:"m9 18 6-6-6-6",key:"mthhwq"}]]};x.node;const E=b(x);function z({label:d,itemLabel:u,resetKey:f,autoScroll:i=!1,children:w}){const n=o.useRef(null),l=o.useId(),{motion:h}=y.useContext(j),[m,L]=k(),[v,g]=o.useState({previous:!1,next:!1});o.useEffect(()=>{const e=n.current;e.scrollTo({left:0,behavior:"instant"});const t=()=>g({previous:e.scrollLeft>1,next:e.scrollLeft+e.clientWidth<e.scrollWidth-1}),s=new ResizeObserver(t);return s.observe(e),Array.from(e.children).forEach(c=>s.observe(c)),e.addEventListener("scroll",t,{passive:!0}),t(),()=>{s.disconnect(),e.removeEventListener("scroll",t)}},[f]),o.useEffect(()=>{if(!i||!h||m)return;const e=window.setInterval(()=>{const t=n.current;t.scrollWidth<=t.clientWidth||t.querySelector("details[open]")||(t.scrollLeft+t.clientWidth>=t.scrollWidth-1?t.scrollTo({left:0}):a(1))},5e3);return()=>window.clearInterval(e)},[i,h,m,f]);function a(e){const t=n.current,[s,c]=t.children;c&&t.scrollBy({left:e*(c.offsetLeft-s.offsetLeft)})}return r.jsxs("div",{className:"dash-carousel",...i?L:{},role:"region","aria-label":d,children:[r.jsx("button",{className:"dash-icon-button dash-bordered",type:"button","aria-controls":l,"aria-label":`Previous ${u}`,disabled:!v.previous,onClick:()=>a(-1),children:r.jsx(C,{size:19})}),r.jsx("div",{className:"dash-carousel-track",id:l,ref:n,tabIndex:0,"aria-label":d,onKeyDown:e=>{e.target!==e.currentTarget||!["ArrowLeft","ArrowRight"].includes(e.key)||(e.preventDefault(),a(e.key==="ArrowLeft"?-1:1))},children:w}),r.jsx("button",{className:"dash-icon-button dash-bordered",type:"button","aria-controls":l,"aria-label":`Next ${u}`,disabled:!v.next,onClick:()=>a(1),children:r.jsx(E,{size:19})})]})}export{z as C};

@@ -37,8 +37,14 @@ The old dashboard/dist tree is obsolete and excluded from Git.
   ID and normalized URL. `src/lib/webUrl.js` validates link and asset protocols.
   Only active accounts with configured destinations appear.
 - `src/features/dashboard/Carousel.jsx` shares native scroll snapping between
-  Projects and Credentials. The welcome carousel separately handles rotation,
-  touch, focus, visibility and reduced motion.
+  Projects and Credentials. Projects defaults to Carousel, advances every five
+  seconds and returns to the start. Hover, focus, an expanded project,
+  hidden tabs and reduced motion pause it. Credentials stays manual.
+  `src/lib/useMotion.js` provides shared motion and interaction hooks.
+  Home has a compact, independently timed message carousel.
+- `src/features/dashboard/profile.css` styles About and Portfolio. About groups
+  the portrait and identity, with profile facts, study details and contact
+  links. Portfolio pairs one portrait with skills and published project cards.
 - Edit project metadata in projects.js. A badge includes a project in the
   portfolio. Set type, status, tech, details, githubUrl, demoUrl, image and
   imageAlt when known. Set repositoryPublic to false to retain an unavailable URL.
@@ -105,7 +111,9 @@ merges those sections over the local snapshot. See README for setup and rotation
   native select, a looping vertical app list and a Kolkata clock. Legacy hashes
   select the relevant category. The artwork caption comes from
   `siteContent.connections.japaneseName`. The greeting is plain text on glass.
-- `Images.jsx` previews independent artwork and wallpaper choices. Local storage
+- On Connections, open Appearance settings in the header for Wallpaper and
+  Artwork. DashboardContext passes the selected tool to `Images.jsx` for
+  independent previews without buttons over the artwork. Local storage
   key `hub_connections_v1` holds IDs, position and scale. IndexedDB
   `hub_welcome_images/images` uses connections-wallpaper and connections-artwork.
   Reset then Apply restores defaults while keeping the last upload available.

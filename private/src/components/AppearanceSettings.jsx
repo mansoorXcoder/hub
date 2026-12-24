@@ -4,7 +4,7 @@ import { Palette, X, Check, Sparkles } from 'lucide-react';
 
 import { ThemeControls } from './ThemeControls';
 
-export function AppearanceSettings({ isOpen, onClose }) {
+export function AppearanceSettings({ isOpen, onClose, children }) {
   const { palette, mode, setPalette, allPalettes, currentTheme } = useTheme();
   const modalRef = useRef(null);
 
@@ -75,6 +75,7 @@ export function AppearanceSettings({ isOpen, onClose }) {
         {/* Content Body */}
         <div className="p-5 space-y-5 overflow-y-auto">
 
+          {children}
           {/* 1. Mode Toggle: Light vs Dark */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
