@@ -4,7 +4,7 @@ import { artwork, fallbackArtwork } from '../../data/artwork';
 
 export function Art({ name, src, alt, className = '', eager = false }) {
   const image = Object.hasOwn(artwork, name) ? artwork[name] : {};
-  return <SafeImage className={className} src={src || image.src} fallback={src && image.src ? image.src : fallbackArtwork} width="512" height="512" alt={alt ?? image.alt ?? ''} loading={eager ? 'eager' : 'lazy'} decoding="async" fetchPriority={eager ? 'high' : undefined} />;
+  return <SafeImage className={className} src={src || image.src} fallback={src && image.src ? image.src : fallbackArtwork} width="512" height="512" alt={alt ?? image.alt ?? ''} loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : undefined} />;
 }
 
 export function Filters({ label, options, value, onChange }) {

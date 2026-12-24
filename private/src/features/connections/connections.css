@@ -1,9 +1,8 @@
 .anime-dashboard:has(.cx)::before,
-.dash-layout:has(.cx) :is(.dash-rail, .dash-footer) {
+.dash-layout:has(.cx) .dash-footer {
   display: none;
 }
 .dash-layout:has(.cx) {
-  display: block;
   max-width: 1390px;
   padding-top: 0;
 }
@@ -274,7 +273,7 @@
   .cx {
     grid-template-columns: 56px minmax(0, 1fr);
     gap: 8px;
-    margin-top: 22px;
+    margin-top: 28px;
   }
   .cx-side,
   .cx-pane {
@@ -386,15 +385,5 @@
   .cx-card strong,
   .cx-card small {
     max-width: 100%;
-  }
-  .anime-dashboard:has(.cx) .dash-nav {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-  }
-  .anime-dashboard:has(.cx) .dash-nav a {
-    justify-content: center;
-    text-align: center;
-    padding: 6px 0;
-    font-size: 12px;
   }
 }

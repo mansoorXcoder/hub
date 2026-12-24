@@ -1,9 +1,9 @@
 import { owner } from './owner.js';
-import station from "../assets/illustrations/station-portrait.webp";
+import station from "../../../assets/dp/station-portrait.webp";
 import canal from "../assets/landscapes/canal.webp";
-import dusk from '../assets/wallpapers/dusk.svg';
-import wallpaper from '../assets/wallpapers/moonlit-garden.webp';
-import mobileWallpaper from '../assets/wallpapers/moonlit-garden-mobile.webp';
+import dusk from '../../../assets/wallpapers/dusk.svg';
+import wallpaper from '../../../assets/wallpapers/moonlit-garden.webp';
+import mobileWallpaper from '../../../assets/wallpapers/moonlit-garden-mobile.webp';
 import portrait from '../assets/illustrations/welcome-portrait.webp';
 import coastalPortrait from '../assets/illustrations/coastal-portrait.webp';
 import eveningPortrait from '../assets/illustrations/evening-portrait.webp';
@@ -11,19 +11,36 @@ import torii from '../assets/landscapes/torii.webp';
 import railway from '../assets/landscapes/railway.webp';
 import { routes } from '../config/routes';
 
+// Additional repository media becomes selectable on the next build.
+function presets(files) {
+  return Object.entries(files).map(([path, src]) => {
+    const name = path.split('/').pop();
+    return { id: 'file-' + name, label: name.replace(/\.[^.]+$/, '').replace(/[-_]/g, ' '), src };
+  });
+}
+
 export const welcomeImages = {
+  video: presets(import.meta.glob('../../../assets/video_wallpapers/*.{mp4,webm}', {
+    eager: true, import: 'default', query: '?url&no-inline',
+  })),
   wallpaper: [
     { id: 'canal', label: 'Canal', src: canal },
     { id: 'moonlit-garden', label: 'Moonlit garden', src: wallpaper, mobileSrc: mobileWallpaper },
     { id: 'torii-sunset', label: 'Torii sunset', src: torii },
     { id: 'dusk', label: 'Dusk', src: dusk },
     { id: 'spring-railway', label: 'Spring railway', src: railway },
+    ...presets(import.meta.glob(['../../../assets/wallpapers/*.{jpg,jpeg,png,webp}', '!../../../assets/wallpapers/moonlit-garden*.webp'], {
+      eager: true, import: 'default', query: '?url&no-inline',
+    })),
   ],
   portrait: [
     { id: 'station-portrait', label: 'Spring station', src: station, alt: 'Anime developer wearing headphones by a railway station' },
     { id: 'welcome-portrait', label: 'Blue door portrait', src: portrait, alt: 'An anime character looking back by a sunlit blue door' },
     { id: 'coastal-portrait', label: 'Coastal portrait', src: coastalPortrait, alt: 'An anime character overlooking a coastal town' },
     { id: 'evening-portrait', label: 'Evening portrait', src: eveningPortrait, alt: 'An anime character at a sunset overlook' },
+    ...presets(import.meta.glob(['../../../assets/dp/*.{jpg,jpeg,png,webp}', '!../../../assets/dp/station-portrait.webp'], {
+      eager: true, import: 'default', query: '?url&no-inline',
+    })),
   ],
 };
 
@@ -38,5 +55,5 @@ export const welcomeMessages = owner.Messages ?? [
 ];
 
 export const welcomeContent = {
-  signature: '', // Leave blank to use the profile’s short name.
+  signature: 'P. Mansoor Ali Khan',
 };

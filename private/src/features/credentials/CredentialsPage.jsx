@@ -96,10 +96,10 @@ export function CredentialsPage() {
               <Carousel label={title} itemLabel="credential" resetKey={isResumeTab ? activeTab : filter}>
                 {entries.map(entry => <article className="dash-credential" key={entry.id}>
                   <div className="dash-credential-decoration">
-                    {entry.logo ? <SafeImage src={entry.logo} alt={entry.organization + ' logo'} width="30" height="30" /> : <Award size={25} />}
+                    {entry.logo ? <SafeImage src={entry.logo} alt="" width="30" height="30" /> : <Award size={25} />}
                     <span>{entry.category}</span>
                   </div>
-                  <h2>{entry.title}</h2><strong>{entry.organization}</strong>{entry.description && <p>{entry.description}</p>}
+                  <h2>{entry.title}</h2>{entry.organization && <strong>{entry.organization}</strong>}{entry.description && <p>{entry.description}</p>}
                   {entry.issued && <p>Issued <time dateTime={entry.issued}>{entry.issued}</time></p>}
                   {entry.updated && <p>Last updated <time dateTime={entry.updated}>{entry.updated}</time></p>}
                   {entry.verificationUrl && <ContentLink href={entry.verificationUrl} className="dash-button" target="_blank" rel="noreferrer">Verify <ArrowUpRight size={15} /></ContentLink>}

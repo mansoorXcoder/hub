@@ -4,7 +4,7 @@ export const content = {};
 for (const [section, file, key] of [
   ['Profile','profile','profileConfig'], ['Projects','projects','initialProjects'],
   ['Accounts','social','socialAccounts'], ['Pages','site','siteContent'],
-  ['Certificates','credentials','certificates'], ['Messages','welcome','welcomeMessages'],
+  ['Certificates','credentials','certificateRecords'], ['Messages','welcome','welcomeMessages'],
   ['Resources','techhub','curatedBookmarks'],
 ]) {
   content[section] = (await vite.ssrLoadModule('/src/data/' + file + '.js'))[key];

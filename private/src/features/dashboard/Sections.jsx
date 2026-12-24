@@ -18,7 +18,7 @@ export function PortfolioSection() {
           <h1 id="portfolio-title">My Portfolio</h1>
           <p>{siteContent.portfolio.description}</p>
           <ul className="dash-skills">{siteContent.portfolio.skills.map(skill => <li key={skill}><Check size={16} />{skill}</li>)}</ul>
-          <div className="dash-actions">{featured && <ContentLink href={featured.url} className="dash-button dash-primary" target="_blank" rel="noreferrer">{featured.actionLabel} <ArrowUpRight size={16} /></ContentLink>}<ContentLink asset className="dash-button" href={resumes[0].textUrl} download={resumes[0].textName}><Download size={16} /> Résumé</ContentLink></div>
+          <div className="dash-actions">{featured && <ContentLink href={featured.url} className="dash-button dash-primary" target="_blank" rel="noreferrer">{featured.actionLabel} <ArrowUpRight size={16} /></ContentLink>}<ContentLink asset className="dash-button" href={resumes[0].downloadUrl} download><Download size={16} /> Résumé</ContentLink></div>
         </div>
         <div className="dash-picture-stack" aria-hidden="true">{siteContent.portfolio.landscapes.map(name => <Art key={name} name={name} alt="" />)}</div>
       </div>

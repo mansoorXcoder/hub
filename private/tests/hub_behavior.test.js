@@ -75,6 +75,15 @@ test('welcome preferences preserve valid values and sanitize stored selections',
   const options = { wallpaper: [{ id: 'torii-sunset' }, { id: 'sunset' }], portrait: [{ id: 'station-portrait' }] };
   const value = normalizePreferences({ wallpaper: 'sunset', portrait: 'custom', opacity: 500, interval: -1, glow: NaN, accent: 'invalid', animations: false, autoPlay: false }, options);
   assert.deepEqual(value, { ...appearanceDefaults, wallpaper: 'sunset', portrait: 'custom', opacity: 82, interval: 2, animations: false, autoPlay: false });
+  const configured = normalizePreferences({ direction: 'vertical', wallpaperType: 'video', video: 'sample' },
+    { ...options, video: [{ id: 'sample' }] });
+  assert.equal(configured.direction, 'vertical');
+  assert.equal(configured.wallpaperType, 'video');
+  assert.equal(configured.video, 'sample');
+  const invalid = normalizePreferences({ direction: 'up', wallpaperType: 'other', video: 'unknown' }, options);
+  assert.equal(invalid.direction, 'horizontal');
+  assert.equal(invalid.wallpaperType, 'image');
+  assert.equal(invalid.video, 'custom');
   const fallback = readWelcomePreferences({ getItem: () => '{invalid' }, options);
   assert.equal(fallback.wallpaper, 'torii-sunset');
   assert.equal(fallback.opacity, appearanceDefaults.opacity);

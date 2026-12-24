@@ -1,4 +1,4 @@
-import stationPortrait from '../assets/illustrations/station-portrait.webp';
+import stationPortrait from '../../../assets/dp/station-portrait.webp';
 import coastalPortrait from '../assets/illustrations/coastal-portrait.webp';
 import eveningPortrait from '../assets/illustrations/evening-portrait.webp';
 import connections from '../assets/illustrations/connections.jpg';

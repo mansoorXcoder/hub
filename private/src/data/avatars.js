@@ -19,7 +19,7 @@ import { owner } from './owner.js';
  *   Add a new object at the bottom of the array following the same shape.
  */
 
-import portrait from '../assets/profile/mansoor.png';
+import portrait from '../../../assets/dp/mansoor.png';
 
 export const profilePictures = [
   { id: 'local', label: 'Local portrait', url: portrait, active: true },

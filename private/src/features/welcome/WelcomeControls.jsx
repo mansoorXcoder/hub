@@ -5,18 +5,27 @@ import { PageLinks } from '../../components/HubNavigation';
 import { useTheme } from '../../context/ThemeContext';
 import { welcomeImages } from '../../data/welcome';
 import { appearanceDefaults, controlRanges, imageDefaults } from './preferences';
-import { prepareImage } from './uploads';
-import { useObjectUrl } from './useObjectUrl';
+import { WallpaperControls } from './WallpaperControls';
 
 const accents = ['#57ddd7', '#69a9ff', '#bd9aff', '#f5a4bc', '#a3cf8b', '#e9c481'];
 const controlFields = [
-  ['opacity', 'Glass transparency', '%'], ['blur', 'Background blur', ' px'],
-  ['brightness', 'Background brightness', '%'], ['glow', 'Glow intensity', '%'],
-  ['interval', 'Message auto-scroll', ' sec'],
+  ['opacity', 'Glass transparency', '%'], ['blur', 'Glass blur', ' px'],
+  ['brightness', 'Wallpaper brightness', '%'], ['glow', 'Glow intensity', '%'],
+  ['interval', 'Scroll speed · seconds per message', ' sec'],
 ];
 
-function CustomizationControls({ preferences, update }) {
+function CustomizationControls({ preferences, update, changeType }) {
   return <div className="welcome-customization">
+    <label className="welcome-setting-row">Wallpaper type
+      <select value={preferences.wallpaperType} onChange={event => changeType(event.target.value)}>
+        <option value="image">Image</option><option value="video">Video</option>
+      </select>
+    </label>
+    <label className="welcome-setting-row">Message direction
+      <select value={preferences.direction} onChange={event => update({ direction: event.target.value })}>
+        <option value="horizontal">Left to right</option><option value="vertical">Top to bottom</option>
+      </select>
+    </label>
     {controlFields.map(([key, label, units]) => <label className="welcome-range" key={key}>
       <span>{label}<output>{(key === 'opacity' ? 100 - preferences[key] : preferences[key]) + units}</output></span>
       <input type="range" min={key === 'opacity' ? 100 - controlRanges[key][1] : controlRanges[key][0]}
@@ -30,85 +39,7 @@ function CustomizationControls({ preferences, update }) {
     </div>
     <label className="welcome-setting-row">Enable animations <input type="checkbox" checked={preferences.animations} onChange={event => update({ animations: event.target.checked })} /></label>
     <label className="welcome-setting-row">Auto-scroll messages <input type="checkbox" checked={preferences.autoPlay} onChange={event => update({ autoPlay: event.target.checked })} /></label>
-    <button className="welcome-action" type="button" onClick={() => update(appearanceDefaults)}>Reset appearance</button>
-  </div>;
-}
-
-function WallpaperControls({ preferences, uploads, apply, onPreview, onApply }) {
-  const [kind, setKind] = useState('wallpaper');
-  const [draft, setDraft] = useState(() => ({
-    wallpaper: { id: preferences.wallpaper }, portrait: { id: preferences.portrait },
-  }));
-  useEffect(() => { onPreview(draft); }, [draft, onPreview]);
-  useEffect(() => () => onPreview(null), [onPreview]);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState('');
-  const selected = draft[kind];
-  const options = welcomeImages[kind];
-  const customBlob = selected.blob || uploads[kind];
-  const customUrl = useObjectUrl(customBlob);
-  const preview = selected.id === 'custom' && customUrl ? customUrl
-    : (options.find(image => image.id === selected.id) || options[0]).src;
-
-  function choose(value) {
-    setError('');
-    setDraft(previous => ({ ...previous, [kind]: value }));
-  }
-
-  async function upload(event) {
-    const file = event.target.files[0];
-    event.target.value = '';
-    if (!file) return;
-    setBusy(true);
-    setError('');
-    try {
-      const blob = await prepareImage(file, kind);
-      choose({ id: 'custom', blob });
-    } catch (reason) {
-      setError(reason.message || 'This image could not be opened.');
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  async function commit() {
-    setBusy(true);
-    setError('');
-    try {
-      await apply(draft);
-      onApply();
-    } catch {
-      setError('The image could not be saved on this device.');
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  const label = kind === 'wallpaper' ? 'wallpaper' : 'portrait';
-  return <div className="welcome-image-settings">
-    <div className="welcome-image-tabs" role="group" aria-label="Image to customize">
-      <button type="button" disabled={busy} aria-pressed={kind === 'wallpaper'} onClick={() => { setKind('wallpaper'); setError(''); }}>Background</button>
-      <button type="button" disabled={busy} aria-pressed={kind === 'portrait'} onClick={() => { setKind('portrait'); setError(''); }}>Portrait</button>
-    </div>
-    <img className="welcome-image-preview" src={preview} alt={`Preview of selected ${label}`} />
-    <div className="welcome-image-options" role="group" aria-label={`Available ${label} images`}>
-      {options.map(image => <button type="button" key={image.id} disabled={busy} aria-pressed={selected.id === image.id} onClick={() => choose({ id: image.id })}>
-        <img src={image.src} alt="" loading="lazy" /><span>{image.label}</span>
-      </button>)}
-      {customUrl && <button type="button" disabled={busy} aria-pressed={selected.id === 'custom'} onClick={() => choose({ id: 'custom', blob: selected.blob })}>
-        <img src={customUrl} alt="" /><span>My upload</span>
-      </button>}
-    </div>
-    <label className="welcome-file-label">Upload a custom {label}
-      <input type="file" accept="image/png,image/jpeg,image/webp,image/avif,image/gif" disabled={busy} onChange={upload} />
-    </label>
-    {error && <p className="welcome-control-error" role="alert">{error}</p>}
-    <div className="welcome-panel-actions">
-      <button className="welcome-action welcome-action-primary" type="button" disabled={busy} onClick={commit}>Apply images</button>
-      <button className="welcome-action" type="button" disabled={busy} onClick={() => { setError(''); setDraft({
-        wallpaper: { id: imageDefaults.wallpaper }, portrait: { id: imageDefaults.portrait },
-      }); }}>Default images</button>
-    </div>
+    <button className="welcome-action" type="button" onClick={() => update({ ...appearanceDefaults, ...imageDefaults })}>Reset appearance</button>
   </div>;
 }
 
@@ -117,11 +48,21 @@ export function WelcomeControls({ preferences, update, uploads, apply, onPreview
   const [panel, setPanel] = useState('');
   const header = useRef(null);
   const popup = useRef(null);
-  const trigger = useRef(null);
+  const settings = useRef(null);
+  const menu = useRef(null);
+  const expanded = Boolean(panel && panel !== 'menu');
+
+  function changeType(wallpaperType) {
+    if (wallpaperType === 'video' && preferences.video === 'custom' && !uploads.video) {
+      if (!welcomeImages.video.length) return setPanel('video');
+      return update({ wallpaperType, video: welcomeImages.video[0].id });
+    }
+    update({ wallpaperType });
+  }
 
   function close(restore = true) {
     setPanel('');
-    if (restore) trigger.current?.focus();
+    if (restore) (panel === 'menu' ? menu : settings).current?.focus();
   }
 
   useEffect(() => { onPanelOpen(Boolean(panel)); }, [panel, onPanelOpen]);
@@ -134,8 +75,7 @@ export function WelcomeControls({ preferences, update, uploads, apply, onPreview
     };
     const onKey = event => {
       if (event.key === 'Escape') {
-        setPanel('');
-        trigger.current?.focus();
+        close();
       }
     };
     document.addEventListener('pointerdown', onPointer);
@@ -150,14 +90,19 @@ export function WelcomeControls({ preferences, update, uploads, apply, onPreview
     menu: ['Pages', Menu],
     theme: ['Appearance', mode === 'dark' ? Moon : Sun],
     images: ['Wallpaper and portrait', ImageIcon],
+    video: ['Video wallpaper', ImageIcon],
     customize: ['Customize appearance', SlidersHorizontal],
   };
 
   function control(id) {
     const [label, Icon] = panels[id];
-    return <button type="button" className="welcome-circle" key={id} aria-label={label} title={label} aria-expanded={panel === id} aria-controls={panel === id ? 'welcome-control-panel' : undefined} onClick={event => {
-      trigger.current = event.currentTarget;
-      setPanel(current => current === id ? '' : id);
+    const toggle = id === 'customize';
+    const active = toggle ? expanded : panel === id || (id === 'images' && panel === 'video');
+    const hidden = !expanded && (id === 'theme' || id === 'images');
+    return <button type="button" className="welcome-circle" key={id} ref={toggle ? settings : id === 'menu' ? menu : null}
+      aria-hidden={hidden} tabIndex={hidden ? -1 : 0} aria-label={label} title={label} aria-expanded={active} aria-controls={active ? 'welcome-control-panel' : undefined} onClick={() => {
+      if (active) close();
+      else setPanel(id);
     }}><Icon size={19} aria-hidden="true" /></button>;
   }
 
@@ -177,8 +122,8 @@ export function WelcomeControls({ preferences, update, uploads, apply, onPreview
           <PageLinks page="home" onNavigate={() => close(false)} />
         </nav>}
         {panel === 'theme' && <ThemeControls />}
-        {panel === 'images' && <WallpaperControls preferences={preferences} uploads={uploads} apply={apply} onPreview={onPreview} onApply={() => close()} />}
-        {panel === 'customize' && <CustomizationControls preferences={preferences} update={update} />}
+        {(panel === 'images' || panel === 'video') && <WallpaperControls startVideo={panel === 'video'} preferences={preferences} uploads={uploads} apply={apply} onPreview={onPreview} onApply={() => close()} />}
+        {panel === 'customize' && <CustomizationControls changeType={changeType} preferences={preferences} update={update} />}
       </section>}
     </header>
   );

@@ -3,6 +3,7 @@ export const preferenceKey = 'hub_welcome_preferences_v1';
 export const appearanceDefaults = Object.freeze({
   opacity: 58, blur: 18, brightness: 100, accent: '#ffcfab',
   glow: 42, animations: true, autoPlay: true, interval: 7,
+  direction: 'horizontal', wallpaperType: 'image', video: 'custom',
 });
 
 export const imageDefaults = Object.freeze({ wallpaper: 'torii-sunset', portrait: 'station-portrait' });
@@ -22,6 +23,9 @@ export function normalizePreferences(input, options) {
   for (const key of ['animations', 'autoPlay']) {
     if (typeof saved[key] === 'boolean') next[key] = saved[key];
   }
+  if (saved.direction === 'vertical') next.direction = 'vertical';
+  if (saved.wallpaperType === 'video') next.wallpaperType = 'video';
+  if (options.video?.some(item => item.id === saved.video)) next.video = saved.video;
   for (const kind of Object.keys(imageDefaults)) {
     if (saved[kind] === 'custom' || options[kind].some(image => image.id === saved[kind])) next[kind] = saved[kind];
   }

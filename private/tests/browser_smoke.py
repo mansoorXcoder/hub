@@ -1,5 +1,7 @@
 """Run with a development server and a production preview already running."""
 from pathlib import Path
+from subprocess import run
+from tempfile import TemporaryDirectory
 from shutil import which
 from sys import argv
 from urllib.parse import urlparse
@@ -9,7 +11,8 @@ from playwright.sync_api import sync_playwright, expect
 dev = 'http://127.0.0.1:5173/'
 base = argv[1] if len(argv) > 1 else 'http://127.0.0.1:4173/hub/'
 pages = ['', 'about', 'projects', 'portfolio', 'credentials', 'connections']
-upload = Path(__file__).resolve().parents[1] / 'src/assets/profile/mansoor.png'
+root = Path(__file__).resolve().parents[2]
+upload = root / 'assets/dp/mansoor.png'
 
 
 def visit(name, root=base):
@@ -29,6 +32,14 @@ def routes():
         for name in pages:
             visit(name)
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (width, name)
+            expect(page.locator('.dash-rail')).to_have_count(0)
+            if name:
+                expect(page.locator('.dash-nav a')).to_have_count(6)
+                assert page.evaluate("document.querySelector('.dash-main > :first-child').getBoundingClientRect().top - document.querySelector('.dash-header').getBoundingClientRect().bottom >= 24"), (width, name)
+            elif width == 360:
+                button('Pages').click()
+                expect(page.locator('.welcome-menu a')).to_have_count(6)
+                page.keyboard.press('Escape')
             for link in page.locator('a[href^="http"]').all():
                 url = urlparse(link.get_attribute('href'))
                 assert url.scheme == 'https' and url.hostname and link.get_attribute('target') == '_blank'
@@ -50,16 +61,25 @@ def routes():
 
 def appearance():
     visit('')
-    expect(page.locator('.welcome-dock a')).to_have_count(4)
+    expect(page.locator('main h1')).to_have_text('P. Mansoor Ali Khan')
+    expect(page.locator('.welcome-dock, .scene-picker, .welcome-play, .welcome-message .welcome-circle')).to_have_count(0)
+    expect(page.locator('.welcome-pagination button')).to_have_count(7)
+    assert page.locator('.welcome-lines').evaluate('el => el.getAnimations().length === 1')
     slides = page.locator('.welcome-message')
     for event, x in [('touchstart', 180), ('touchend', 70)]:
         slides.dispatch_event(event, dict(changedTouches=[dict(identifier=1, clientX=x, clientY=10)]))
     expect(button('Show About Me')).to_have_attribute('aria-current', 'true')
     button('Show Welcome').click()
-    button('Next message').click()
+    button('Show Welcome').press('ArrowRight')
     expect(button('Show About Me')).to_have_attribute('aria-current', 'true')
-    button('Previous message').click()
-    expect(button('Show Welcome')).to_have_attribute('aria-current', 'true')
+    button('Show Welcome').click()
+    settings = button('Customize appearance')
+    before = settings.bounding_box()
+    expect(button('Appearance')).to_have_count(0)
+    settings.click()
+    assert before == settings.bounding_box()
+    for icon in page.locator('.welcome-controls svg').all():
+        expect(icon).to_be_visible()
     button('Appearance').click()
     for label in ['Light', 'Dark', 'System']:
         page.locator('.hub-theme-options label').get_by_text(label).click()
@@ -67,6 +87,9 @@ def appearance():
     page.emulate_media(color_scheme='dark')
     expect(page.locator('html')).to_have_attribute('data-mode', 'dark')
     button('Customize appearance').click()
+    settings.click()
+    page.get_by_label('Message direction').select_option('vertical')
+    expect(page.locator('.welcome-slide-track')).to_have_attribute('data-direction', 'vertical')
     page.locator('input[type=range]').last.fill('2')
     button('Close panel').click()
     page.mouse.move(2, 2)
@@ -75,11 +98,11 @@ def appearance():
     button('Accent #bd9aff').click()
     page.get_by_label('Enable animations').uncheck()
     button('Wallpaper and portrait').click()
-    for name in ['Background', 'Portrait']:
+    for name in ['Image', 'Portrait']:
         button(name).click()
         page.locator('input[type=file]').set_input_files(upload)
         expect(button('My upload')).to_be_enabled()
-    button('Apply images').click()
+    button('Apply').click()
     expect(page.locator('#welcome-control-panel')).to_have_count(0)
     page.reload()
     for kind in ['wallpaper', 'portrait']:
@@ -90,10 +113,54 @@ def appearance():
     button('Reset appearance').click()
     expect(page.locator('.hub-welcome')).to_have_attribute('data-motion', 'on')
     button('Wallpaper and portrait').click()
-    button('Default images').click()
-    button('Apply images').click()
+    button('Reset media').click()
+    button('Apply').click()
     expect(page.locator('.welcome-portrait img[src^="blob:"]')).to_have_count(0)
     print('Carousel, themes, uploads, reload and resets passed')
+
+
+def video_wallpapers():
+    visit('')
+    player = page.locator('.welcome-wallpaper video')
+    settings = button('Customize appearance')
+    settings.click()
+    page.get_by_label('Wallpaper type').select_option('video')
+    file_input = page.locator('input[type=file]')
+    file_input.set_input_files(dict(name='invalid.webm', mimeType='video/webm', buffer=b'invalid'))
+    expect(page.get_by_role('alert')).to_contain_text('could not open')
+    expect(player).to_have_count(0)
+    with TemporaryDirectory() as folder:
+        for ext in ['mp4', 'webm']:
+            clip = Path(folder) / ('sample.' + ext)
+            run(['ffmpeg', '-loglevel', 'error', '-f', 'lavfi', '-i', 'color=c=blue:s=160x90:d=1', '-an', str(clip)], check=True)
+            file_input.set_input_files(clip)
+            expect(player).to_be_visible()
+            assert player.evaluate('e => e.muted && e.loop && !e.controls && !e.paused && e.playsInline')
+            assert page.evaluate("JSON.parse(localStorage.hub_welcome_preferences_v1).wallpaperType") == 'image'
+            if ext == 'mp4':
+                button('Close panel').click()
+                expect(player).to_have_count(0)
+                settings.click()
+                button('Wallpaper and portrait').click()
+                button('Video').click()
+        button('Apply').click()
+        expect(page.locator('#welcome-control-panel')).to_have_count(0)
+    page.reload()
+    expect(player).to_be_visible()
+    page.emulate_media(reduced_motion='reduce')
+    expect(player).to_have_count(0)
+    expect(page.locator('.welcome-wallpaper img')).to_be_visible()
+    assert not page.locator('.welcome-lines').evaluate('el => el.getAnimations().length')
+    page.emulate_media(reduced_motion='no-preference')
+    expect(player).to_be_visible()
+    settings.click()
+    page.get_by_label('Wallpaper type').select_option('image')
+    expect(player).to_have_count(0)
+    page.get_by_label('Wallpaper type').select_option('video')
+    expect(player).to_be_visible()
+    button('Reset appearance').click()
+    expect(player).to_have_count(0)
+    print('Video validation, preview, cancel, playback, persistence, reduced motion and reset passed')
 
 
 def catalogs():
@@ -179,9 +246,20 @@ def catalogs():
 
 
 def documents():
+    visit('portfolio')
+    with page.expect_download() as event:
+        page.get_by_role('link', name='Résumé', exact=True).click()
+    assert event.value.path().read_bytes() == (root / 'assets/resumes/resume.pdf').read_bytes()
     visit('credentials')
+    button('Badges').click()
+    button('Preview').click()
+    expect(page.locator('dialog img')).to_be_visible()
+    button('Close').click()
+    with page.expect_download() as event:
+        page.get_by_text('Download', exact=True).click()
+    assert event.value.path().read_bytes() == (root / 'assets/certificates/py.png').read_bytes()
     page.get_by_role('tab', name='Resumes').click()
-    expect(page.locator('.dash-credential')).to_have_count(3)
+    expect(page.locator('.dash-credential')).to_have_count(4)
     for card in page.locator('.dash-credential').all():
         card.get_by_text('Preview').click()
         preview = page.locator('dialog iframe')
@@ -196,11 +274,11 @@ def documents():
 
 def certificate_fixture(route):
     response = route.fetch()
-    body = response.text().replace('export const certificates = owner.Certificates ?? [];', """
-    export const certificates = Array.from({length: 7}, (_, i) => ({
+    body = response.text().replace('export const certificateRecords = owner.Certificates ?? badges;', """
+    export const certificateRecords = Array.from({length: 7}, (_, i) => ({
       id: 'test-' + i, organization: 'Fixture', title: 'Fixture ' + i,
       category: i ? 'Design' : 'Code', issued: '2025-01-01',
-      viewUrl: '/src/assets/profile/mansoor.png', verificationUrl: 'https://example.org/'
+      viewUrl: '/src/assets/illustrations/leaf.png', verificationUrl: 'https://example.org/'
     }));""")
     route.fulfill(response=response, body=body)
 
@@ -215,6 +293,7 @@ with sync_playwright() as playwright:
     page.on('response', lambda res: errors.append(res.url) if res.status >= 400 else None)
     routes()
     appearance()
+    video_wallpapers()
     catalogs()
     documents()
     page.route('**/src/data/credentials.js*', certificate_fixture)

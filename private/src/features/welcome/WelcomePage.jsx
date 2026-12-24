@@ -1,6 +1,6 @@
-import { ContactLinks } from '../../components/ContactLinks';
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { profileConfig } from '../../data/profile';
+import { introductions } from '../../data/introductions';
 import { welcomeContent, welcomeImages, welcomeMessages } from '../../data/welcome';
 import { MessageCarousel } from './MessageCarousel';
 import { WelcomeControls } from './WelcomeControls';
@@ -21,45 +21,72 @@ function ImageLayer({ image, fallback, wallpaper = false, ...props }) {
   </picture>;
 }
 
+function useMotion(enabled) {
+  const [reduced, setReduced] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const [visible, setVisible] = useState(() => !document.hidden);
+  useEffect(() => {
+    const media = matchMedia('(prefers-reduced-motion: reduce)');
+    const motion = () => setReduced(media.matches);
+    const visibility = () => setVisible(!document.hidden);
+    media.addEventListener('change', motion);
+    document.addEventListener('visibilitychange', visibility);
+    return () => {
+      media.removeEventListener('change', motion);
+      document.removeEventListener('visibilitychange', visibility);
+    };
+  }, []);
+  return { motion: enabled && !reduced, visible };
+}
+
+function VideoWallpaper({ src, visible }) {
+  const player = useRef(null);
+  const [playing, setPlaying] = useState(false);
+  useEffect(() => {
+    const video = player.current;
+    if (visible) video.play().catch(() => setPlaying(false));
+    return () => video.pause();
+  }, [visible]);
+  return <video ref={player} src={src} aria-hidden="true" muted playsInline loop
+    onPlaying={() => setPlaying(true)} onError={() => setPlaying(false)} hidden={!playing} />;
+}
+
+function Introduction() {
+  const lines = [introductions.at(-1), ...introductions.slice(0, -1)].map(line => <p key={line}>{line}</p>);
+  return <div className="welcome-intro">
+    <div className="welcome-lines">
+      <div>{lines}</div>
+      <div aria-hidden="true">{lines}</div>
+    </div>
+  </div>;
+}
+
 export function WelcomePage() {
-  const { preferences, update, uploads, apply, setPreview, wallpaper, portrait, style } = useAppearance();
+  const { preferences, update, uploads, apply, setPreview, wallpaper, portrait, video, style } = useAppearance({ home: true });
   const [panelOpen, setPanelOpen] = useState(false);
   const surface = useRef(null);
   const scenery = useRef(null);
-  useWallpaperDepth(surface, scenery, preferences.animations && !panelOpen);
+  const { motion, visible } = useMotion(preferences.animations);
+  useWallpaperDepth(surface, scenery, motion && !video && !panelOpen);
 
   return (
-    <div className="hub-welcome" ref={surface} data-motion={preferences.animations ? 'on' : 'off'} style={style}>
+    <div className="hub-welcome" ref={surface} data-motion={motion ? 'on' : 'off'} style={style}>
       <div className="welcome-wallpaper" ref={scenery}>
-        <ImageLayer image={wallpaper} fallback={welcomeImages.wallpaper[0]} wallpaper alt="" fetchPriority="high" />
+        <ImageLayer image={wallpaper} fallback={welcomeImages.wallpaper[0]} wallpaper alt="" fetchpriority="high" />
+        {motion && video && <VideoWallpaper key={video} src={video} visible={visible} />}
       </div>
       <a className="welcome-skip" href="#welcome-main">Skip to content</a>
       <WelcomeControls preferences={preferences} update={update} uploads={uploads} apply={apply} onPreview={setPreview} onPanelOpen={setPanelOpen} />
       <main id="welcome-main" className="welcome-main" tabIndex={-1} data-home-main>
-        <div className="welcome-frame">
-          <div className="scene-copy">
-            <div className="scene-label">✦　 Personal digital hub</div>
-            <h1 aria-label={profileConfig.name}>{welcomeContent.signature || profileConfig.shortName}</h1>
-            <p>{profileConfig.tagline}</p>
-            <ContactLinks dock />
-          </div>
-          <div className="welcome-portrait">
-            <ImageLayer image={portrait} fallback={welcomeImages.portrait[0]} fetchPriority="high" />
-            <span>{profileConfig.handle}</span>
-          </div>
+        <div className="scene-copy">
+          <h1>{welcomeContent.signature || profileConfig.name}</h1>
+          <Introduction />
         </div>
-        <div className="scene-footer">
-          <div className="scene-picker welcome-glass" role="group" aria-label="Quick wallpaper selection">
-            <strong>Scenery</strong>
-            <div>{welcomeImages.wallpaper.map(image =>
-              <button key={image.id} title={image.label} aria-label={image.label}
-                aria-pressed={preferences.wallpaper === image.id}
-                onClick={() => update({ wallpaper: image.id })}>
-                <img src={image.mobileSrc || image.src} alt="" loading="lazy" />
-              </button>)}</div>
-          </div>
-          <MessageCarousel messages={welcomeMessages} interval={preferences.interval} playing={preferences.autoPlay} setPlaying={autoPlay => update({ autoPlay })} panelOpen={panelOpen} />
+        <div className="welcome-portrait">
+          <ImageLayer image={portrait} fallback={welcomeImages.portrait[0]} fetchpriority="high" />
+          <span>{profileConfig.handle}</span>
         </div>
+        <MessageCarousel messages={welcomeMessages} interval={preferences.interval} direction={preferences.direction}
+          playing={preferences.autoPlay && motion && visible && !panelOpen} />
       </main>
     </div>
   );

@@ -10,15 +10,20 @@ function activeImage(kind, id, customUrl) {
   return images.find(image => image.id === id) || images.find(image => image.id === imageDefaults[kind]);
 }
 
-export function useAppearance() {
+export function useAppearance({ home = false } = {}) {
   const [preferences, setPreferences] = useState(() => readWelcomePreferences({ getItem: key => window.localStorage.getItem(key) }, welcomeImages));
   const [uploads, setUploads] = useState({});
   const [preview, setPreview] = useState(null);
   const wallpaperUrl = useObjectUrl(preview?.wallpaper.blob || uploads.wallpaper);
   const portraitUrl = useObjectUrl(preview?.portrait.blob || uploads.portrait);
 
+  const videoUrl = useObjectUrl(preview?.video.blob || uploads.video);
+  const type = preview?.wallpaperType ?? preferences.wallpaperType;
+  const videoId = preview?.video.id ?? preferences.video;
+  const video = videoId === 'custom' ? videoUrl : welcomeImages.video.find(item => item.id === videoId)?.src;
+
   useEffect(() => {
-    const kinds = Object.keys(imageDefaults);
+    const kinds = home ? ['wallpaper', 'portrait', 'video'] : ['wallpaper'];
     let active = true;
     for (const kind of kinds) {
       loadImage(kind).then(blob => {
@@ -26,7 +31,7 @@ export function useAppearance() {
       }).catch(() => {});
     }
     return () => { active = false; };
-  }, []);
+  }, [home]);
 
   useEffect(() => {
     try {
@@ -40,14 +45,14 @@ export function useAppearance() {
     setPreferences(previous => normalizePreferences({ ...previous, ...values }, welcomeImages));
   }
 
-  async function apply(draft) {
+  async function apply({ wallpaperType, ...draft }) {
     const pending = Object.entries(draft).filter(([, image]) => image.id === 'custom' && image.blob);
     if (pending.length) {
       const entries = pending.map(([kind, image]) => [kind, image.blob]);
       await saveImages(entries);
       setUploads(previous => ({ ...previous, ...Object.fromEntries(entries) }));
     }
-    update(Object.fromEntries(Object.entries(draft).map(([kind, image]) => [kind, image.id])));
+    update({ wallpaperType, ...Object.fromEntries(Object.entries(draft).map(([kind, image]) => [kind, image.id])) });
   }
 
   const wallpaper = activeImage('wallpaper', preview?.wallpaper.id || preferences.wallpaper, wallpaperUrl);
@@ -55,6 +60,7 @@ export function useAppearance() {
 
   return {
     preferences, update, uploads, apply, setPreview, wallpaper, portrait,
+    video: home && type === 'video' ? video : '',
     style: {
       '--welcome-opacity': preferences.opacity + '%',
       '--welcome-blur': preferences.blur + 'px',

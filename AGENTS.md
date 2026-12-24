@@ -1,6 +1,6 @@
 # Hub development rules
 
-- Read [MEMORY_MAP.md](MEMORY_MAP.md), [README.md](README.md), and the [task list](TODO.md) before changing the app. Audit the entry points and current behavior before planning edits.
+- Read [MEMORY_MAP.md](docs/MEMORY_MAP.md), [README.md](README.md), and the [task list](docs/TODO.md) before changing the app. Audit the entry points and current behavior before planning edits.
 - Keep the existing folder structure and feature boundaries. Preserve working behavior, editable records, canonical routes, legacy aliases, and stored preference keys.
 - Follow the Karpathy coding guidelines where applicable. State consequential assumptions, choose the smallest correct change, reuse existing components, and verify observable outcomes. Ask before destructive edits.
 - Put React source and editable data under private/. Treat root HTML and private/bundles/ as generated output. Keep generated files aligned with the source when preparing a publish.

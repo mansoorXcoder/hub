@@ -38,7 +38,7 @@ createServer(async (req, res) => {
     const bytes = Buffer.concat(chunks);
     if (req.url === '/photo') {
       if (bytes.subarray(0,8).toString('hex') !== '89504e470d0a1a0a') return send(400,'Expected PNG');
-      save('src/assets/profile/mansoor.png', bytes);
+      save('../assets/dp/mansoor.png', bytes);
     } else {
       const section = req.url.slice(1);
       if (!Object.hasOwn(content, section)) return send(404);

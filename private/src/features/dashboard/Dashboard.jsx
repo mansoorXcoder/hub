@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Flower2, Moon, Settings2, Sun } from 'lucide-react';
-import { hubLinks, PageLinks } from '../../components/HubNavigation';
+import { PageLinks } from '../../components/HubNavigation';
 import { AppearanceSettings } from '../../components/AppearanceSettings';
 import { useTheme } from '../../context/ThemeContext';
 import { profileConfig as profile } from '../../data/profile';
@@ -10,8 +10,6 @@ import { routes } from '../../config/routes';
 import { useAppearance } from '../welcome/useAppearance';
 import { assetUrl } from '../../lib/webUrl';
 import './dashboard.css';
-
-const quickLinks = hubLinks.filter(([page]) => ['home', 'about', 'projects', 'credentials', 'connections'].includes(page));
 
 export function Dashboard({ page, children }) {
   const { mode, toggleMode } = useTheme();
@@ -45,9 +43,6 @@ export function Dashboard({ page, children }) {
         </div>
       </header>
       <div className="dash-layout">
-        <aside className="dash-rail">
-          <nav aria-label="Quick access"><PageLinks items={quickLinks} page={page} compact /></nav>
-        </aside>
         <main id="dashboard-content" className="dash-main" tabIndex={-1} ref={main}>
           {children}
           <footer className="dash-footer">

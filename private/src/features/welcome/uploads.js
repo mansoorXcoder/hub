@@ -49,3 +49,28 @@ export async function prepareImage(file, kind) {
     bitmap.close();
   }
 }
+
+export async function prepareVideo(file) {
+  if (!['video/mp4', 'video/webm'].includes(file.type)) {
+    throw new Error('Choose an MP4 or WebM video.');
+  }
+  const video = document.createElement('video');
+  const url = URL.createObjectURL(file);
+  try {
+    await new Promise((resolve, reject) => {
+      video.muted = true;
+      video.preload = 'metadata';
+      video.onloadedmetadata = () => video.videoWidth ? resolve() : reject();
+      video.onerror = () => reject();
+      video.src = url;
+    });
+    // Detach the stored Blob from the original file so moving it won't break playback.
+    return await new Response(file.stream(), { headers: { 'Content-Type': file.type } }).blob();
+  } catch {
+    throw new Error('This browser could not open the video. Try another MP4 or WebM.');
+  } finally {
+    video.removeAttribute('src');
+    video.load();
+    URL.revokeObjectURL(url);
+  }
+}

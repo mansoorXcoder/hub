@@ -16,10 +16,10 @@ python -m venv .venv
 npm run dev
 ```
 
-Development uses `/`. Run the checks in [run.txt](run.txt) and use
+Development uses `/`. Run the checks in [run.txt](docs/run.txt) and use
 `npm run build` followed by `npm run preview` to check the production base
-`/hub/`. See [MEMORY_MAP.md](MEMORY_MAP.md) for editing content and
-[TODO](TODO.md) for open data questions.
+`/hub/`. See [MEMORY_MAP.md](docs/MEMORY_MAP.md) for editing content and
+[TODO](docs/TODO.md) for open data questions.
 
 ## GitHub Pages
 
@@ -40,7 +40,32 @@ Font licenses are stored alongside the fonts.
 
 ## Scenic design
 
-Home pairs an arched anime portrait with an instant wallpaper picker. Edit the presets in private/src/data/welcome.js and defaults in private/src/features/welcome/preferences.js. Existing browser choices take precedence. The inner pages use the same scenery behind frosted glass panels.
+On Home, use the sliders icon to reveal Theme and Wallpaper. Choose Image,
+Video or Portrait, preview the change and select Apply. Closing the panel
+discards the preview. Uploads stay in this browser. The selected image remains
+the fallback for video and the background for inner pages with shared scenery.
+
+Edit the scrolling introduction in `private/src/data/introductions.js`.
+The message cards and built-in artwork are in `private/src/data/welcome.js`.
+
+## Public files
+
+| Folder | Contents |
+| --- | --- |
+| `assets/resumes/` | Primary PDF `resume.pdf` and other résumé versions |
+| `assets/certificates/` | Certificates and badges, including `py.png` |
+| `assets/dp/` | About photo `mansoor.png` and selectable Home portraits |
+| `assets/wallpapers/` | Still backgrounds in JPG, PNG or WebP |
+| `assets/video_wallpapers/` | Optional MP4 and WebM backgrounds for Home |
+
+Use lowercase file extensions. Rebuild and refresh the Pages files to include
+new image and video choices. For new documents, add a record in
+`private/src/data/credentials.js`. Owner Studio also accepts a certificate
+filename in the logo, viewUrl or downloadUrl fields.
+
+The active pages are in `pages/` and Home is at the root. Old addresses
+contain short redirects for existing bookmarks. Edit the React source under
+`private/src/` and regenerate the pages with the commands above.
 
 ## Owner studio
 
