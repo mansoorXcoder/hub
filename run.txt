@@ -1,22 +1,34 @@
-Personal Hub
+# From the repository root, with Node 24 and Python 3.12
+cd private
+npm ci
+python -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+npm run verify:js
+.venv/bin/python -m pytest -q
+.venv/bin/python scripts/validate_hub_data.py
+npm run build
+npm audit --omit=dev
+npm audit
 
-From the repository root:
-  cd dashboard
-  npm ci
-  npm run dev
+# From private/ in two separate terminals
+npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
+npm run preview -- --host 127.0.0.1 --port 4173 --strictPort
 
-Verify and preview the production build:
-  npm run verify:js
-  python -m pip install -r requirements.txt
-  python -m pytest -q
-  python scripts/validate_hub_data.py
-  npm audit
-  npm run build
-  npm run preview
+# From private/ with both servers running, using Python Playwright and Chromium
+# If missing, install these optional tools first
+.venv/bin/python -m pip install playwright
+.venv/bin/python -m playwright install chromium
+.venv/bin/python tests/browser_smoke.py
 
-Open the production preview at /hub/.
-To refresh the repository root for GitHub Pages:
-  python scripts/publish_pages.py
+# Optional, only after editing résumé text in ../assets/resumes/
+.venv/bin/python -m pip install reportlab
+.venv/bin/python scripts/render_resumes.py
+# Update the corresponding date in src/data/credentials.js and rebuild.
 
-GitHub Pages serves the root from the publishing branch. Push or deploy only
-with the owner's approval.
+# Refresh the branch-based Pages files locally from private/
+npm run build
+python scripts/publish_pages.py
+# Push or deploy only with owner approval.
+
+# Local owner studio from private/ (stop with Ctrl+C)
+npm run admin

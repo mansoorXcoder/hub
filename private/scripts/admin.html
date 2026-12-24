@@ -1,0 +1,131 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hub • Owner studio</title>
+<style>
+body{background:linear-gradient(130deg,#352048,#13172e);min-height:100vh;color:white;font:16px system-ui;margin:0;padding:5vw}
+main{max-width:850px;margin:auto;padding:5%;background:#fff1;border:1px solid #fff4;border-radius:28px}
+button,select,input,textarea{font:inherit;border:1px solid #fff4;padding:12px;border-radius:12px;margin:5px 0;max-width:100%;box-sizing:border-box}
+input,textarea,select{background:#17172b;color:white}button{background:#ffcfab;cursor:pointer}
+label,textarea{display:block;width:100%}textarea{font:14px monospace}img{width:96px;border-radius:50%}
+output{display:block;padding:1em;color:#ffcfab}
+</style>
+<main>
+<h1>Owner studio</h1>
+<form id="login" hidden><input type="password" required placeholder="Session password" autocomplete="off"><button>Unlock</button></form>
+<output role="status"></output>
+<section hidden>
+<div id="recovery" hidden>
+<p id="count"></p><pre id="codes"></pre>
+<button id="rotate">Replace all backup codes</button>
+</div>
+<button id="logout">Lock</button>
+<h2>Profile picture · About</h2>
+<input type="file" accept="image/jpeg,image/png,image/webp"><img hidden alt="Preview">
+<button id="upload" disabled>Save picture</button>
+<h2>Site content</h2>
+<select aria-label="Section"></select>
+<div id="fields"></div>
+<button id="save">Save section</button>
+</section>
+</main>
+<script type="module">
+const $ = selector => document.querySelector(selector);
+const status = $('output');
+const hosted = false;
+if(hosted ? location.protocol !== 'https:' : location.origin !== 'http://127.0.0.1:4356'){
+  status.textContent='Open the local owner service to edit.';
+  throw Error('Local access required');
+}
+const login = $('#login'), menu = $('select'), fields = $('#fields');
+if(hosted) $('input').placeholder='Password or backup code';
+function recovery(result){
+  $('#recovery').hidden=false;
+  $('#count').textContent=result.remaining+' backup codes left';
+  if(result.codes) $('#codes').textContent='Save these now. Shown once.\n'+result.codes.join('\n');
+}
+login.hidden=false;
+let token, data, photo;
+async function request(path,body){
+  const response = await fetch('/'+path,{method:'POST',headers:{Authorization:'Bearer '+token},body});
+  const text = await response.text();
+  if(!response.ok) throw Error(text);
+  return text;
+}
+function render(){
+  fields.replaceChildren();
+  const value=data[menu.value];
+  if(menu.value==='Profile'){
+    for(const [key,item] of Object.entries(value)){
+      const label=document.createElement('label');
+      label.textContent=key;
+      const input=document.createElement(typeof item==='string' && item.length<70?'input':'textarea');
+      input.name=key;
+      input.value=typeof item==='string'?item:JSON.stringify(item,null,2);
+      input.rows=6;
+      label.append(input);
+      fields.append(label);
+    }
+  } else {
+    const area=document.createElement('textarea');
+    area.rows=22;
+    area.value=JSON.stringify(value,null,2);
+    fields.append('Edit JSON. Give each new record a unique id.',area);
+  }
+}
+login.onsubmit=async event=>{
+  event.preventDefault();
+  token=$('input').value;
+  login.reset();
+  try{
+    if(hosted){
+      const result=JSON.parse(await request('login'));
+      token=result.session;
+      recovery(result);
+      if(result.codes) $('section').hidden=false;
+    }
+    data=JSON.parse(await request('read'));
+    for(const key of Object.keys(data)) menu.add(new Option(key,key));
+    render();
+    login.hidden=true;
+    $('section').hidden=false;
+    status.textContent='Unlocked locally';
+  } catch(error){token='';status.textContent=error.message}
+};
+menu.onchange=render;
+$('#logout').onclick=async()=>{
+  try{if(hosted) await request('logout')}finally{location.reload()}
+};
+$('#rotate').onclick=async()=>{
+  if(!hosted || !confirm('Revoke all existing backup codes?')) return;
+  try{recovery(JSON.parse(await request('rotate')))}catch(error){status.textContent=error.message}
+};
+$('#save').onclick=async()=>{
+  try{
+    const key=menu.value;
+    const next=key==='Profile'?Object.fromEntries([...fields.querySelectorAll('input,textarea')].map(input=>
+      [input.name,typeof data.Profile[input.name]==='string'?input.value:JSON.parse(input.value)]
+    )):JSON.parse(fields.firstElementChild.value);
+    status.textContent=await request(key,JSON.stringify(next));
+    data[key]=next;
+  }catch(error){status.textContent=error.message}
+};
+$('input[type=file]').onchange=async event=>{
+  $('#upload').disabled=true;
+  try{
+    const bitmap=await createImageBitmap(event.target.files[0]);
+    const canvas=document.createElement('canvas');
+    canvas.width=canvas.height=512;
+    const size=Math.min(bitmap.width,bitmap.height);
+    canvas.getContext('2d').drawImage(bitmap,(bitmap.width-size)/2,(bitmap.height-size)/2,size,size,0,0,512,512);
+    bitmap.close();
+    photo=await new Promise(resolve=>canvas.toBlob(resolve));
+    $('img').src=canvas.toDataURL();
+    $('img').hidden=false;
+    $('#upload').disabled=false;
+  }catch{status.textContent='Choose a valid image.'}
+};
+$('#upload').onclick=async()=>{
+  try{status.textContent=await request('photo',photo)}catch(error){status.textContent=error.message}
+};
+</script>

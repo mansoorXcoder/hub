@@ -1,0 +1,6 @@
+import{c as s,o as a,p as n}from"./main-jYJ07nFG.js";import{s as o}from"./site-_0nvkmYx.js";/**
+ * @license lucide-react v1.66.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const t={name:"download",size:24,node:[["path",{d:"M12 15V3",key:"m9g1x1"}],["path",{d:"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4",key:"ih7n3h"}],["path",{d:"m7 10 5 5 5-5",key:"brsn70"}]]};t.node;const b=s(t),i="/hub/assets/resumes/general.pdf",r="/hub/assets/resumes/web-development.pdf",d="/hub/assets/resumes/ai-data-science.pdf",c="/hub/assets/resumes/general.txt",m="/hub/assets/resumes/web-development.txt",l="/hub/assets/resumes/ai-data-science.txt",g=[{id:"resume",...o.credentials.generalResume,viewUrl:i,textUrl:c,textName:"Pathan_Mansoor_Ali_Khan_CV.txt",updated:"2026-12-10"},{id:"web-development-resume",title:"Web Development",description:"Frontend development, web technologies, and independent projects.",viewUrl:r,textUrl:m,updated:"2026-12-10"},{id:"ai-data-science-resume",title:"AI & Data Science",description:"AI & Data Science education, programming, and Prompt Engineering Lab.",viewUrl:d,textUrl:l,updated:"2026-12-10"}].map(e=>({...e,organization:n.name,category:"Résumé",downloadUrl:e.viewUrl})),h=a.Certificates??[];export{b as D,h as c,g as r};

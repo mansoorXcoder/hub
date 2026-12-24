@@ -1,0 +1,1 @@
+import{h as s}from"./main-jYJ07nFG.js";function a(n,...r){return r.join(" ").toLowerCase().includes(n.trim().toLowerCase())}function i(n){const r=new Set,o=new Set;return n.filter(e=>{const t=s(e.profileUrl||e.url,!0);return!t||r.has(e.id)||o.has(t)?!1:(r.add(e.id),o.add(t),!0)})}export{a as m,i as u};

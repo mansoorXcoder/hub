@@ -4,3 +4,7 @@
 Thumbs.db
 node_modules/
 __pycache__/
+
+Hub-backup-codes.txt
+Hub-seed.txt
+*.sqlite*

@@ -1,60 +1,79 @@
 # Personal Digital Hub memory map
 
-The Hub is a static React and Vite site for GitHub Pages at `/hub/`.
-Each major view has a permanent URL and a generated HTML entry point.
-The theme, navigation, keyboard focus and error boundary are shared.
+All source paths below are relative to `private/`. Edit source first.
+The generated HTML in the repository root and the `bundles/` directory are
+replaced during release preparation. See [run.txt](run.txt).
 
-## Published repository
+## Routes and data flow
 
-Source paths in this guide are relative to the dashboard folder. GitHub Pages
-serves generated route HTML and assets/dashboard from the repository root.
-The original root assets, components, config, data, scripts, and styles may
-still be addressed directly. Dashboard code does not import them.
+Vite loads `index.html` → `src/boot.js` → `src/main.jsx` → `src/App.jsx`.
+React Router uses Vite’s base, normalizes old links and lazy-loads each page.
+The router and `scripts/staticPages.js` share `src/config/routes.js`.
+Development omits the production prefix `/hub`.
 
-| Location | Responsibility |
+| Production URL | View under src/features | Editable records under src/data |
+| --- | --- | --- |
+| /hub/ | welcome/WelcomePage.jsx, MessageCarousel.jsx and WelcomeControls.jsx | welcome.js, profile.js, social.js |
+| /hub/pages/about/ | dashboard/ProfileSections.jsx | profile.js, avatars.js, site.js |
+| /hub/pages/projects/ | dashboard/ProjectsSection.jsx | projects.js, site.js |
+| /hub/pages/portfolio/ | dashboard/Sections.jsx → PortfolioSection | site.js, showcase.js, projects.js |
+| /hub/pages/credentials/ | credentials/CredentialsPage.jsx | credentials.js, site.js |
+| /hub/pages/connections/ | dashboard/Sections.jsx → NetworkSection | social.js, techhub.js |
+
+Older path and hash URLs resolve to the six main pages. Credentials supports
+`#certificates` and `#resumes`. Connections keeps `#social`, `#gaming`
+and `#tech-hub`. Generated alias files let direct requests reach React on
+static hosting. Keep them even when their HTML matches another route.
+
+## Shared behavior
+
+- `src/components/` contains HubNavigation, ThemeControls, AppearanceSettings,
+  ContactLinks, PlatformIcon, avatar, notifications and page fallbacks.
+  Dashboard.jsx supplies the shared inner-page layout. CSS lives in
+  `src/index.css`, `features/dashboard/dashboard.css` and `features/welcome/welcome.css` under src.
+- `src/lib/catalog.js` filters searchable fields and deduplicates platforms by
+  ID and normalized URL. `src/lib/webUrl.js` validates link and asset protocols.
+  Only active accounts with configured destinations appear.
+- `src/features/dashboard/Carousel.jsx` shares native scroll snapping between
+  Projects and Credentials. The welcome carousel separately handles rotation,
+  touch, focus, visibility and reduced motion.
+- Edit project metadata in projects.js. A badge includes a project in the
+  portfolio. Set type, status, tech, details, githubUrl, demoUrl, image and
+  imageAlt when known. Set repositoryPublic to false to retain an unavailable URL.
+- The certificate schema is documented in credentials.js. Use local images
+  or PDFs for previews and a separate verificationUrl. With no records the
+  Certificates tab shows Education. Résumé text in `../assets/resumes/` is the
+  source for the PDFs. Use scripts/render_resumes.py and update the date when editing.
+- Register illustrations in artwork.js, page selections in site.js and
+  wallpaper/portrait choices in welcome.js. Vite emits JavaScript and CSS under
+  `private/bundles/` in dist. Media paths match tracked files under
+  `private/src/assets/` and `assets/resumes/` at the repository root.
+- Dependencies are locked in package-lock.json. React and React Router handle
+  views and navigation, Tailwind and PostCSS build styles, Lucide provides
+  UI icons, and useWallpaperDepth.js imports GSAP only on eligible devices.
+
+## Browser state
+
+| Key | Owner |
 | --- | --- |
-| `src/config/routes.js`, `src/main.jsx`, `src/App.jsx` | Browser routing, canonical paths, legacy aliases, lazy page loading, and post-render focus and scrolling |
-| `scripts/staticPages.js`, `vite.config.js` | Emit standalone HTML for canonical pages, legacy paths and the Pages 404 |
-| `src/features/dashboard/Dashboard.jsx`, `dashboard.css` | Shared layout, navigation and responsive theme styling |
-| `src/features/welcome/` | Responsive glass layout, carousel, image previews, local controls, and optional GSAP wallpaper depth |
-| `src/data/welcome.js`, `src/assets/wallpapers`, `src/assets/illustrations` | Homepage messages, signature, wallpapers and portraits |
-| `src/features/dashboard/ProfileSections.jsx`, `Sections.jsx`, `ProjectsSection.jsx` | About, Portfolio, Connections and Projects |
-| `src/features/credentials/` | Certificates and Resumes tabs, credential previews and shared résumé download |
-| `src/features/dashboard/Carousel.jsx`, `src/components/PageStatus.jsx`, `src/lib/webUrl.js` | Shared carousels, empty states, errors, image fallbacks and link validation |
-| `src/data/site.js`, `src/data/artwork.js`, `src/data/profile.js` | Editable page copy, profile, artwork, backgrounds and links |
-| `src/data/projects.js`, `credentials.js`, `showcase.js`, `social.js`, `techhub.js` | Editable records, verified accounts, case studies, résumé and tools |
-| `src/assets` | Bundled artwork, responsive wallpapers, local fonts, and résumé files |
-| `src/index.css`, `src/context/ThemeContext.jsx` | Shared motion timing, reduced motion, and persisted theme tokens |
-| `src/features/projects/projectStore.js`, `src/context`, `src/animations` | Browser-local projects, appearance and animation preferences |
+| hub_projects_v1 | features/projects/projectStore.js merges local entries with the project catalog in ProjectsSection |
+| hub_theme_mode, hub_theme_palette | context/ThemeContext.jsx resolves Light, Dark or System and applies themes.js tokens |
+| hub_welcome_preferences_v1 | features/welcome/preferences.js validates image choices, glass, accent, glow, animation and rotation preferences |
+| hub_welcome_images | IndexedDB store images, keys wallpaper and portrait, managed by features/welcome/uploads.js |
+| hub-profile-animation-v1 | animations/config/animationRegistry.js reads older hub-active-profile-animation and hub-profile-animation-config as fallbacks |
 
-Home is /hub/. About, Projects, Portfolio, Credentials, and Connections live
-under /hub/pages/. The Credentials page defaults to Certificates and supports
-#certificates and #resumes as shareable tabs. The previous Certificates and
-Resumes paths and historical hash routes open their corresponding tabs.
-Connections retains separate Social Media, Gaming, and Tech Hub groups.
-The build excludes the retired Animations, Contact, Resources, and Classic Hub
-pages.
+Home controls update useAppearance.js. Image drafts are previewed until Apply.
+Wallpaper and glass settings carry to inner pages. The central portrait and
+message controls belong to Home. Uploaded images and custom projects stay
+in the browser. No backend or account is required.
 
-Change descriptions and artwork assignments in `src/data/site.js`. Register
-bundled assets in `src/data/artwork.js`. Edit names and biography in
-`src/data/profile.js` and avatar choices in `src/data/avatars.js`.
-The Certificates tab defaults to Education when the certificate collection is
-empty. The Resumes tab contains the general résumé and two role-specific files.
-Custom projects still use the `hub_projects_v1` browser key.
+## Owner edits
 
-Run npm run build in dashboard to generate dist/. The publishing script
-dashboard/scripts/publish_pages.py copies that output to the root for the
-existing branch-based Pages deployment. Use the owner's approval before
-pushing or deploying. See [README.md](README.md) for verification commands.
+scripts/admin.js serves scripts/admin.html on loopback only. Each saved
+section in src/data/owner.json overrides its entire default collection
+in src/data. Remove a section key to restore defaults. The profile image
+is src/assets/profile/mansoor.png. Use one editor session at a time.
 
-The Vite build uses React, React Router, Lucide, and Tailwind CSS. GSAP is a
-separate on-demand chunk for desktop wallpaper motion. Native CSS and
-browser scrolling handle the rest of the motion and interaction.
-
-## Homepage preferences
-
-Edit the message slides, media choices and display signature in
-`src/data/welcome.js`. Settings use `hub_welcome_preferences_v1` in
-localStorage. Applied uploads are resized and stored in `hub_welcome_images`
-in IndexedDB. The shared `hub_theme_mode` preference supports light, dark
-and system modes. Homepage-specific settings apply only to the welcome page.
+Hosted mode uses scripts/hosted.js and a separate persistent SQLite store.
+src/boot.js fetches only published content before loading React. src/data/owner.js
+merges those sections over the local snapshot. See README for setup and rotation.

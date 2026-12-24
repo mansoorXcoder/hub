@@ -1,0 +1,6 @@
+import{c as r,j as t}from"./main-jYJ07nFG.js";import{g as n}from"./social-S1dMoW0a.js";import{P as o}from"./PlatformIcon-DBjVw_pU.js";/**
+ * @license lucide-react v1.66.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const l={name:"sparkles",size:24,node:[["path",{d:"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z",key:"1s2grr"}],["path",{d:"M20 2v4",key:"1rf3ol"}],["path",{d:"M22 4h-4",key:"gwowj6"}],["circle",{cx:"4",cy:"20",r:"2",key:"6kqj1y"}]],aliases:["stars"]};l.node;const k=r(l),i=n().filter(a=>["github","linkedin","email","instagram"].includes(a.id));function p({dock:a=!1}){return t.jsx("nav",{className:a?"welcome-dock welcome-glass":"dash-actions dash-contacts","aria-label":"Contact",children:i.map(({id:e,platform:s,profileUrl:c})=>t.jsxs("a",{className:a?"welcome-circle":"dash-button",href:c,target:e==="email"?void 0:"_blank",rel:"noreferrer","aria-label":s,title:s,children:[t.jsx(o,{name:e,className:"w-5 h-5"}),!a&&s]},e))})}export{p as C,k as S};

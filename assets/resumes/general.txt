@@ -1,0 +1,13 @@
+PATHAN MANSOOR ALI KHAN - RESUME
+Role: AI & Data Science Student | Full Stack Developer | Tech Explorer
+Institution: Usha Rama College of Engineering and Technology (2022 - 2026)
+GitHub: https://github.com/mansoorXcoder
+LinkedIn: https://linkedin.com/in/pathan-mansur-953498372/
+Email: mansoor786p.edu@gmail.com
+
+TECHNICAL CORE:
+Languages: Python, JavaScript, Java, C
+Technologies: React, Tailwind CSS, Machine Learning, NLP, Prompt Engineering
+Live Project: Prompt Engineering Lab (https://lab-8xa.pages.dev/)
+
+(Generated from Personal Digital Hub)
